@@ -1,7 +1,11 @@
 import { useState } from 'react'
-import { Plus, Trash2, Edit2, FileText, HelpCircle, Gamepad2, Upload, CheckCircle2 } from 'lucide-react'
+import { useOutletContext } from 'react-router-dom'
+import { Plus, Trash2, Edit2, FileText, HelpCircle, Gamepad2, Upload, ShieldAlert } from 'lucide-react'
 import Button from '../../components/ui/Button'
 import Modal from '../../components/ui/Modal'
+import { authorizeAndAudit } from '../../lib/security/rbacAbac'
+import { recordAuditEvent } from '../../lib/security/auditTrail'
+import { sanitizeInput } from '../../lib/security/crypto'
 import {
   getGrades,
   getSubjectsByGrade,
@@ -20,6 +24,8 @@ import {
 import { saveUploadedFile, deleteUploadedFile } from '../../lib/fileStore'
 
 export default function AdminData() {
+  const { currentUser } = useOutletContext() || {}
+  const [policyError, setPolicyError] = useState('')
   const grades = getGrades()
   const [selectedGradeId, setSelectedGradeId] = useState(() => grades[0]?.id || 1)
   const subjectsForGrade = getSubjectsByGrade(selectedGradeId)
@@ -75,7 +81,21 @@ export default function AdminData() {
 
   void refreshTick
 
-  const openAddLevel = () => {
+  const checkAccess = async (action) => {
+    setPolicyError('')
+    const decision = await authorizeAndAudit(currentUser, action, {
+      subjectName: currentSubject?.name,
+      gradeLevel: currentGrade?.level,
+    })
+    if (!decision.allowed) {
+      setPolicyError(decision.reason)
+      return false
+    }
+    return true
+  }
+
+  const openAddLevel = async () => {
+    if (!(await checkAccess('level:create'))) return
     setNewTitle('')
     setNewQuestions([{ question: '', optA: '', optB: '', optC: '', optD: '', correct: 0, explanation: '' }])
     setIncludeMaterial(false)
@@ -193,15 +213,34 @@ export default function AdminData() {
       }
 
       setAddModalOpen(false)
+      await recordAuditEvent({
+        actorId: currentUser?.sub || 'admin',
+        actorEmail: currentUser?.email || 'admin',
+        actorRole: currentUser?.role || 'admin',
+        action: 'CREATE_LEVEL',
+        resource: `${currentSubject?.name} (${currentGrade?.name}) - ${sanitizeInput(newTitle)}`,
+        status: 'ALLOW',
+        details: `Menambahkan Level ${nextOrder} dengan ${qsToSave.length} soal kuis.`,
+      })
       reload()
     } finally {
       setSaving(false)
     }
   }
 
-  const handleDeleteLevel = (level) => {
+  const handleDeleteLevel = async (level) => {
+    if (!(await checkAccess('level:delete'))) return
     if (confirm(`Hapus Level "${level.title}"? Semua soal, materi, dan game pada level ini juga akan terhapus di halaman siswa.`)) {
       deleteTopicCascade(level.id)
+      await recordAuditEvent({
+        actorId: currentUser?.sub || 'admin',
+        actorEmail: currentUser?.email || 'admin',
+        actorRole: currentUser?.role || 'admin',
+        action: 'DELETE_LEVEL',
+        resource: `${currentSubject?.name} - ${level.title}`,
+        status: 'ALLOW',
+        details: 'Menghapus level beserta soal, materi, dan game terkait.',
+      })
       reload()
     }
   }
@@ -350,6 +389,13 @@ export default function AdminData() {
           Tambah Level & Kuis Baru
         </Button>
       </div>
+
+      {policyError && (
+        <div className="mb-4 p-3.5 rounded-xl bg-red-500/15 border border-red-500/40 flex items-center gap-2.5 text-red-300 font-body text-xs">
+          <ShieldAlert size={16} className="flex-shrink-0" />
+          <span>{policyError}</span>
+        </div>
+      )}
 
       {/* Step 1: Grade Tabs */}
       <div className="mb-4">

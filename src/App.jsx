@@ -18,6 +18,7 @@ import AdminLogin from './pages/admin/AdminLogin'
 import AdminLayout from './pages/admin/AdminLayout'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import AdminData from './pages/admin/AdminData'
+import AdminSecurity from './pages/admin/AdminSecurity'
 import AdminGrades from './pages/admin/AdminGrades'
 import AdminSubjects from './pages/admin/AdminSubjects'
 import AdminMaterials from './pages/admin/AdminMaterials'
@@ -49,6 +50,7 @@ export default function App() {
           <Route element={<AdminLayout />}>
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/admin/data" element={<AdminData />} />
+            <Route path="/admin/security" element={<AdminSecurity />} />
             <Route path="/admin/levels" element={<AdminData />} />
             <Route path="/admin/topics" element={<AdminData />} />
             <Route path="/admin/grades" element={<AdminGrades />} />
