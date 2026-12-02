@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { Home } from 'lucide-react'
 import GameLayout from '../components/layout/GameLayout'
 import { useGame } from '../store/GameContext'
-import { grades } from '../lib/seedData'
+import { getGrades } from '../lib/dataStore'
 
 const gradeConfig = {
   1: {
@@ -41,6 +41,7 @@ const gradeConfig = {
 export default function GradeSelect() {
   const navigate = useNavigate()
   const { dispatch } = useGame()
+  const grades = getGrades()
 
   const handleSelect = (grade) => {
     dispatch({ type: 'SET_GRADE', payload: grade })

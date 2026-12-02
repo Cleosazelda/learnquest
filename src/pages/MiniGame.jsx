@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { RefreshCw, Heart } from 'lucide-react'
 import GameLayout from '../components/layout/GameLayout'
 import Timer from '../components/game/Timer'
 import Button from '../components/ui/Button'
 import { useGame } from '../store/GameContext'
-import { getMiniGameContent } from '../lib/seedData'
+import { getMiniGameContent } from '../lib/dataStore'
+import { saveArcadeScore } from '../lib/progressStore'
 
 // ============================================================
 // GAME 1: WORD CATCH
@@ -257,23 +258,33 @@ function TriviaArcade({ content, onComplete }) {
   const [idx, setIdx] = useState(0)
   const [score, setScore] = useState(0)
   const [lives, setLives] = useState(3)
-  const [answered, setAnswered] = useState(null)
+  const [answered, setAnswered] = useState(null) // { isCorrect: bool, selectedIdx: number }
   const [gameOver, setGameOver] = useState(false)
   const [started, setStarted] = useState(false)
-  const { trivia } = content
+  const trivia = Array.isArray(content) ? content : (content?.trivia || [])
   const q = trivia[idx]
+
+  if (!q) {
+    return (
+      <div className="text-center py-8">
+        <div className="text-4xl mb-3">📭</div>
+        <p className="font-body text-white/60 text-sm mb-4">Belum ada soal trivia untuk topik ini.</p>
+        <Button variant="primary" onClick={() => onComplete(0)}>Lanjut →</Button>
+      </div>
+    )
+  }
 
   const handleAnswer = (optIdx) => {
     if (answered !== null) return
     const isCorrect = optIdx === q.correct
-    setAnswered(isCorrect)
+    setAnswered({ isCorrect, selectedIdx: optIdx })
     if (isCorrect) {
       setScore(s => s + 20)
     } else {
       const newLives = lives - 1
       setLives(newLives)
       if (newLives <= 0) {
-        setTimeout(() => setGameOver(true), 1000)
+        setTimeout(() => setGameOver(true), 1200)
         return
       }
     }
@@ -338,7 +349,7 @@ function TriviaArcade({ content, onComplete }) {
               let cls = 'w-full p-4 rounded-xl border-2 font-body text-sm text-left transition-all duration-200 cursor-pointer'
               if (answered !== null) {
                 if (i === q.correct) cls += ' border-green-500 bg-green-500/20 text-green-300'
-                else if (answered === false && i === /* selected */ undefined) cls += ' border-red-500 bg-red-500/20'
+                else if (i === answered.selectedIdx) cls += ' border-red-500 bg-red-500/20 text-red-300'
                 else cls += ' border-white/10 bg-white/5 text-white/40'
               } else {
                 cls += ' border-white/10 bg-white/5 text-white hover:border-quest-purple hover:bg-quest-purple/20'
@@ -372,26 +383,49 @@ const GAMES = [
   { id: 'trivia', name: 'Trivia Arcade', emoji: '⚡', desc: 'Jawab cepat, raih poin!' },
 ]
 
+// Normalize game type key (GameArcade sends camelCase, local uses lowercase)
+const normalizeGameType = (gt) => {
+  if (!gt) return null
+  const map = { 'wordCatch': 'wordcatch', 'memoryMatch': 'memory', 'trivia': 'trivia' }
+  return map[gt] || gt.toLowerCase().replace('match', '').trim()
+}
+
 export default function MiniGame() {
   const navigate = useNavigate()
+  const location = useLocation()
   const { state, dispatch } = useGame()
-  const [selectedGame, setSelectedGame] = useState(null)
+  const arcadeGameType = location.state?.arcadeGameType
+  const normalizedArcadeGameType = arcadeGameType ? normalizeGameType(arcadeGameType) : null
+  const [selectedGame, setSelectedGame] = useState(normalizedArcadeGameType || null)
   const [gameKey, setGameKey] = useState(0)
+  const [arcadeDone, setArcadeDone] = useState(false)
+  const [arcadeFinalScore, setArcadeFinalScore] = useState(null)
 
-  if (!state.selectedTopic) {
-    navigate('/topic')
-    return null
-  }
+  const content = getMiniGameContent(state.selectedTopic?.id)
 
-  const content = getMiniGameContent(state.selectedTopic.id)
+  useEffect(() => {
+    if (!state.selectedTopic) {
+      navigate('/topic')
+    }
+  }, [state.selectedTopic, navigate])
+
+  if (!state.selectedTopic) return null
 
   const handleComplete = (score) => {
     dispatch({ type: 'SET_GAME_SCORE', payload: score })
-    navigate('/results')
+    if (state.gameMode === 'arcade') {
+      saveArcadeScore(state.selectedTopic?.id, selectedGame, score)
+      setArcadeFinalScore(score)
+      setArcadeDone(true)
+    } else {
+      navigate('/results')
+    }
   }
 
   const restart = () => {
     setGameKey(k => k + 1)
+    setArcadeDone(false)
+    setArcadeFinalScore(null)
   }
 
   return (
@@ -400,16 +434,52 @@ export default function MiniGame() {
         <div className="max-w-3xl mx-auto">
           {/* Header */}
           <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
+            <button
+              onClick={() => navigate(state.gameMode === 'arcade' ? '/arcade' : '/levelmap')}
+              className="inline-flex items-center gap-2 text-white/50 hover:text-white/80 font-body text-sm mb-3 transition-colors"
+            >
+              ← Kembali
+            </button>
             <div className="text-center mb-6">
-              <div className="font-pixel text-quest-gold text-xs text-white/50 mb-2">Quiz Score: {state.quizScore}/100</div>
-              <h1 className="font-pixel text-quest-gold text-lg sm:text-xl text-pixel-shadow">🎮 Mini Game</h1>
+              {state.gameMode !== 'arcade' && state.quizScore > 0 && (
+                <div className="font-pixel text-quest-gold text-xs text-white/50 mb-2">Skor Kuis: {state.quizScore}/100</div>
+              )}
+              <h1 className="font-pixel text-quest-gold text-lg sm:text-xl text-pixel-shadow">
+                {state.gameMode === 'arcade' ? '🕹️ Ice Breaking Arcade' : '🎮 Ice Breaking'}
+              </h1>
               <p className="font-body text-white/60 text-sm mt-1">{state.selectedTopic.title}</p>
             </div>
 
+            {/* Arcade done overlay */}
+            {arcadeDone && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="glass-card p-8 text-center mb-6"
+              >
+                <div className="text-6xl mb-4">🎉</div>
+                <div className="font-pixel text-quest-gold text-base mb-2">Ice Breaking Selesai!</div>
+                <div className="font-body text-white/60 text-sm mb-6">Seru banget! Siap lanjut belajar lagi?</div>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <Button variant="primary" onClick={() => { setArcadeDone(false); restart() }} size="lg">
+                    🔄 Main Lagi
+                  </Button>
+                  <Button variant="outline" onClick={() => navigate('/arcade')} size="lg">
+                    ← Kembali ke Arcade
+                  </Button>
+                </div>
+              </motion.div>
+            )}
+
             {/* Game selector */}
-            {!selectedGame && (
+            {!selectedGame && !arcadeDone && (
               <motion.div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {GAMES.map((game, idx) => (
+                {GAMES.filter(g => {
+                  if (g.id === 'wordcatch') return !!content?.wordCatch
+                  if (g.id === 'memory') return !!content?.memoryMatch
+                  if (g.id === 'trivia') return !!content?.trivia
+                  return false
+                }).map((game, idx) => (
                   <motion.div
                     key={game.id}
                     id={`game-select-${game.id}`}
@@ -431,15 +501,24 @@ export default function MiniGame() {
           </motion.div>
 
           {/* Active game */}
-          {selectedGame && (
+          {selectedGame && !arcadeDone && (
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
               <div className="flex items-center justify-between mb-4">
-                <button
-                  onClick={() => setSelectedGame(null)}
-                  className="font-body text-white/50 text-sm hover:text-white/80 transition-colors"
-                >
-                  ← Ganti Game
-                </button>
+                {!normalizedArcadeGameType ? (
+                  <button
+                    onClick={() => setSelectedGame(null)}
+                    className="font-body text-white/50 text-sm hover:text-white/80 transition-colors"
+                  >
+                    ← Ganti Game
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => navigate('/arcade')}
+                    className="font-body text-white/50 text-sm hover:text-white/80 transition-colors"
+                  >
+                    ← Back to Arcade
+                  </button>
+                )}
                 <button
                   onClick={restart}
                   className="inline-flex items-center gap-1 font-body text-white/50 text-sm hover:text-white/80 transition-colors"

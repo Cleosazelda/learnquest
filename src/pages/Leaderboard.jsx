@@ -6,7 +6,7 @@ import GameLayout from '../components/layout/GameLayout'
 import Button from '../components/ui/Button'
 import { useGame } from '../store/GameContext'
 import { fetchLeaderboard } from '../lib/supabase'
-import { leaderboardSample, grades, subjects } from '../lib/seedData'
+import { getLeaderboard, getGrades, getSubjects } from '../lib/dataStore'
 
 const medalConfig = {
   0: { icon: '🥇', color: '#FFD700', textColor: 'text-quest-gold' },
@@ -38,13 +38,16 @@ export default function Leaderboard() {
       setEntries(data)
     } else {
       // Local fallback + current entry
-      let local = [...leaderboardSample]
-      if (state.currentLeaderboardEntry) {
-        local.unshift({
-          ...state.currentLeaderboardEntry,
-          nickname: state.nickname || 'Kamu',
-          total_score: (state.quizScore || 0) + (state.gameScore || 0),
-        })
+      let local = [...getLeaderboard()]
+      if (filterTab === 'topic' && state.selectedTopic) {
+        const byTopic = local.filter(e => Number(e.topic_id) === Number(state.selectedTopic.id))
+        if (byTopic.length > 0) local = byTopic
+      } else if (filterTab === 'subject' && state.selectedSubject) {
+        const bySubj = local.filter(e => Number(e.subject_id) === Number(state.selectedSubject.id))
+        if (bySubj.length > 0) local = bySubj
+      } else if (filterTab === 'grade' && state.selectedGrade) {
+        const byGrade = local.filter(e => Number(e.grade_id) === Number(state.selectedGrade.id))
+        if (byGrade.length > 0) local = byGrade
       }
       local = local
         .sort((a, b) => b.total_score - a.total_score)
@@ -55,6 +58,8 @@ export default function Leaderboard() {
   }
 
   const currentNickname = state.nickname
+  const grades = getGrades()
+  const subjects = getSubjects()
 
   const getSubjectName = (id) => subjects.find(s => s.id === id)?.name || '-'
   const getGradeName = (id) => grades.find(g => g.id === id)?.name || '-'

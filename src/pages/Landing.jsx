@@ -81,25 +81,6 @@ export default function Landing() {
           >
             ▶ PLAY
           </motion.button>
-
-          {/* Stats strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.5 }}
-            className="flex gap-6 mt-10"
-          >
-            {[
-              { icon: '📚', label: '3 Kelas' },
-              { icon: '🎯', label: '15 Mapel' },
-              { icon: '🎮', label: '3 Mini Games' },
-            ].map(item => (
-              <div key={item.label} className="text-center">
-                <div className="text-2xl mb-1">{item.icon}</div>
-                <div className="font-body text-white/70 text-xs">{item.label}</div>
-              </div>
-            ))}
-          </motion.div>
         </div>
 
         {/* Teacher Login link */}

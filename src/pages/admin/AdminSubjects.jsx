@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import AdminCRUD from './AdminCRUD'
-import { subjects as seedSubjects, grades } from '../../lib/seedData'
+import { getSubjects, saveSubjects, getGrades } from '../../lib/dataStore'
 
 export default function AdminSubjects() {
-  const [items, setItems] = useState(seedSubjects)
+  const [items, setItems] = useState(() => getSubjects())
+  const grades = getGrades()
 
   const columns = [
     { key: 'icon', label: 'Icon' },
     { key: 'name', label: 'Nama' },
-    { key: 'grade_id', label: 'Kelas', render: (v) => grades.find(g => g.id === v)?.name || v },
+    { key: 'grade_id', label: 'Kelas', render: (v) => grades.find(g => Number(g.id) === Number(v))?.name || v },
     { key: 'description', label: 'Deskripsi' },
   ]
 
@@ -22,13 +23,16 @@ export default function AdminSubjects() {
   ]
 
   const handleAdd = async (form) => {
-    setItems(prev => [...prev, { ...form, id: Date.now(), grade_id: Number(form.grade_id), topic_count: 0 }])
+    const next = [...items, { ...form, id: Date.now(), grade_id: Number(form.grade_id), topic_count: 0 }]
+    setItems(saveSubjects(next))
   }
   const handleEdit = async (form) => {
-    setItems(prev => prev.map(i => i.id === form.id ? { ...form, grade_id: Number(form.grade_id) } : i))
+    const next = items.map(i => i.id === form.id ? { ...form, grade_id: Number(form.grade_id) } : i)
+    setItems(saveSubjects(next))
   }
   const handleDelete = async (item) => {
-    setItems(prev => prev.filter(i => i.id !== item.id))
+    const next = items.filter(i => i.id !== item.id)
+    setItems(saveSubjects(next))
   }
 
   return (

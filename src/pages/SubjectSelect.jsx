@@ -1,24 +1,28 @@
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ChevronLeft, BookOpen } from 'lucide-react'
 import GameLayout from '../components/layout/GameLayout'
 import { useGame } from '../store/GameContext'
-import { getSubjectsByGrade } from '../lib/seedData'
+import { getSubjectsByGrade, getPublishedTopics } from '../lib/dataStore'
 
 export default function SubjectSelect() {
   const navigate = useNavigate()
   const { state, dispatch } = useGame()
 
-  if (!state.selectedGrade) {
-    navigate('/grade')
-    return null
-  }
+  useEffect(() => {
+    if (!state.selectedGrade) {
+      navigate('/grade')
+    }
+  }, [state.selectedGrade, navigate])
+
+  if (!state.selectedGrade) return null
 
   const subjects = getSubjectsByGrade(state.selectedGrade.id)
 
   const handleSelect = (subject) => {
     dispatch({ type: 'SET_SUBJECT', payload: subject })
-    navigate('/topic')
+    navigate('/levelmap')
   }
 
   return (
@@ -80,7 +84,7 @@ export default function SubjectSelect() {
                 </div>
                 <div className="inline-flex items-center gap-1 text-xs font-body text-white/50">
                   <BookOpen size={10} />
-                  {subject.topic_count} topik
+                  {getPublishedTopics(subject.id).length} topik
                 </div>
               </motion.div>
             ))}

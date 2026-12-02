@@ -17,7 +17,7 @@ export default function Modal({ isOpen, onClose, title, children, maxW = 'max-w-
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
-          className={`relative z-10 w-full ${maxW} glass-card border border-quest-purple/40 shadow-glow p-6`}
+          className={`relative z-10 w-full ${maxW} max-h-[82vh] overflow-y-auto glass-card border border-quest-purple/40 shadow-glow p-6`}
         >
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-pixel text-quest-gold text-sm">{title}</h3>

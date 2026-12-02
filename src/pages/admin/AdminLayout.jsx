@@ -1,18 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { LayoutDashboard, GraduationCap, BookOpen, FileText, HelpCircle, Gamepad2, Trophy, LogOut, Menu, X } from 'lucide-react'
+import { LayoutDashboard, FilePlus2, GraduationCap, LogOut, Menu, X, MonitorPlay, ArrowLeft } from 'lucide-react'
 import { isSupabaseConfigured, getAdminSession, signOutAdmin } from '../../lib/supabase'
 
 const navItems = [
   { path: '/admin/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { path: '/admin/grades', icon: GraduationCap, label: 'Kelas' },
-  { path: '/admin/subjects', icon: BookOpen, label: 'Mata Pelajaran' },
-  { path: '/admin/topics', icon: FileText, label: 'Topik' },
-  { path: '/admin/materials', icon: BookOpen, label: 'Materi' },
-  { path: '/admin/questions', icon: HelpCircle, label: 'Bank Soal' },
-  { path: '/admin/games', icon: Gamepad2, label: 'Mini Games' },
-  { path: '/admin/leaderboard', icon: Trophy, label: 'Leaderboard' },
+  { path: '/admin/data', icon: FilePlus2, label: 'Kelola Data & Kuis' },
 ]
 
 function useAdminAuth() {
@@ -95,8 +89,14 @@ export default function AdminLayout() {
           })}
         </nav>
 
-        {/* Sign out */}
-        <div className="p-4 border-t border-white/10">
+        {/* Student preview & Sign out */}
+        <div className="p-4 border-t border-white/10 space-y-2">
+          <button
+            onClick={() => navigate('/')}
+            className="w-full flex items-center gap-3 px-4 py-2 rounded-xl font-body text-quest-gold hover:bg-quest-gold/10 transition-colors text-sm"
+          >
+            <MonitorPlay size={16} /> Mode Siswa (Layar)
+          </button>
           <button
             onClick={handleSignOut}
             className="w-full flex items-center gap-3 px-4 py-2 rounded-xl font-body text-red-400 hover:bg-red-500/10 transition-colors text-sm"
@@ -113,12 +113,26 @@ export default function AdminLayout() {
 
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top bar */}
-        <header className="sticky top-0 z-30 glass-card border-b border-white/10 px-4 py-3 flex items-center gap-4 lg:hidden">
-          <button onClick={() => setSidebarOpen(s => !s)} className="p-2 rounded-xl bg-white/10 hover:bg-white/20">
-            {sidebarOpen ? <X size={20} className="text-white" /> : <Menu size={20} className="text-white" />}
+        {/* Top bar (mobile + desktop back button) */}
+        <header className="sticky top-0 z-30 glass-card border-b border-white/10 px-4 py-3 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <button onClick={() => setSidebarOpen(s => !s)} className="p-2 rounded-xl bg-white/10 hover:bg-white/20 lg:hidden">
+              {sidebarOpen ? <X size={20} className="text-white" /> : <Menu size={20} className="text-white" />}
+            </button>
+            <button
+              onClick={() => navigate(-1)}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white/80 font-body text-xs transition-colors"
+            >
+              <ArrowLeft size={14} /> Kembali
+            </button>
+            <span className="font-pixel text-quest-gold text-xs hidden sm:inline">Panel Guru · LearnQuest</span>
+          </div>
+          <button
+            onClick={() => navigate('/')}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-quest-gold/15 hover:bg-quest-gold/25 border border-quest-gold/30 text-quest-gold font-body text-xs transition-colors"
+          >
+            <MonitorPlay size={14} /> Mode Siswa
           </button>
-          <span className="font-pixel text-quest-gold text-xs">Admin Dashboard</span>
         </header>
 
         <motion.main

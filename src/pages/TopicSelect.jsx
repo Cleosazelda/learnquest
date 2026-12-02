@@ -1,10 +1,11 @@
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ChevronLeft, Clock, Star, Zap } from 'lucide-react'
 import GameLayout from '../components/layout/GameLayout'
 import Badge from '../components/ui/Badge'
 import { useGame } from '../store/GameContext'
-import { getTopicsBySubject } from '../lib/seedData'
+import { getTopicsBySubject } from '../lib/dataStore'
 
 const difficultyIcon = { Easy: '🟢', Medium: '🟡', Hard: '🔴' }
 
@@ -12,10 +13,13 @@ export default function TopicSelect() {
   const navigate = useNavigate()
   const { state, dispatch } = useGame()
 
-  if (!state.selectedSubject) {
-    navigate('/subject')
-    return null
-  }
+  useEffect(() => {
+    if (!state.selectedSubject) {
+      navigate('/subject')
+    }
+  }, [state.selectedSubject, navigate])
+
+  if (!state.selectedSubject) return null
 
   const topics = getTopicsBySubject(state.selectedSubject.id)
 

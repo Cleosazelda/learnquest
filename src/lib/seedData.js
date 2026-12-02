@@ -9,23 +9,17 @@ export const grades = [
 
 export const subjects = [
   // Grade 10
-  { id: 1, grade_id: 1, name: 'Mathematics', icon: '➕', color: '#FF6B35', description: 'Aljabar, Geometri, Trigonometri', topic_count: 3 },
-  { id: 2, grade_id: 1, name: 'Bahasa Indonesia', icon: '📚', color: '#4CAF50', description: 'Teks, Sastra, dan Kebahasaan', topic_count: 2 },
-  { id: 3, grade_id: 1, name: 'Informatics', icon: '💻', color: '#00E5FF', description: 'Algoritma, Pemrograman, dan Teknologi', topic_count: 2 },
-  { id: 4, grade_id: 1, name: 'English', icon: '🇬🇧', color: '#9B72FF', description: 'Grammar, Reading, dan Vocabulary', topic_count: 2 },
-  { id: 5, grade_id: 1, name: 'History', icon: '🏛️', color: '#FF4FA3', description: 'Sejarah Indonesia dan Dunia', topic_count: 2 },
+  { id: 1, grade_id: 1, name: 'Matematika', icon: '➕', color: '#FF6B35', description: 'Aljabar, Persamaan Kuadrat, dan Geometri', topic_count: 2 },
+  { id: 2, grade_id: 1, name: 'Bahasa Indonesia', icon: '📚', color: '#4CAF50', description: 'Teks, Sastra, dan Kebahasaan', topic_count: 1 },
+  { id: 4, grade_id: 1, name: 'Bahasa Inggris', icon: '🇬🇧', color: '#9B72FF', description: 'Grammar, Reading, dan Vocabulary', topic_count: 0 },
   // Grade 11
-  { id: 6, grade_id: 2, name: 'Biology', icon: '🧬', color: '#4CAF50', description: 'Sel, Jaringan, Ekosistem, dan Evolusi', topic_count: 3 },
-  { id: 7, grade_id: 2, name: 'Physics', icon: '⚡', color: '#FFD700', description: 'Mekanika, Gelombang, dan Termodinamika', topic_count: 3 },
-  { id: 8, grade_id: 2, name: 'Chemistry', icon: '⚗️', color: '#FF6B35', description: 'Ikatan Kimia, Reaksi, dan Mol', topic_count: 2 },
-  { id: 9, grade_id: 2, name: 'Mathematics', icon: '➕', color: '#6C3FE0', description: 'Fungsi, Trigonometri, dan Statistika', topic_count: 2 },
-  { id: 10, grade_id: 2, name: 'English', icon: '🇬🇧', color: '#00E5FF', description: 'Report Text, Explanation, dan Speaking', topic_count: 2 },
+  { id: 9, grade_id: 2, name: 'Matematika', icon: '➕', color: '#6C3FE0', description: 'Fungsi, Trigonometri, dan Statistika', topic_count: 0 },
+  { id: 16, grade_id: 2, name: 'Bahasa Indonesia', icon: '📚', color: '#4CAF50', description: 'Teks Eksplanasi, Ceramah, dan Karya Ilmiah', topic_count: 0 },
+  { id: 10, grade_id: 2, name: 'Bahasa Inggris', icon: '🇬🇧', color: '#00E5FF', description: 'Report Text, Explanation, dan Speaking', topic_count: 0 },
   // Grade 12
-  { id: 11, grade_id: 3, name: 'Mathematics', icon: '➕', color: '#FFD700', description: 'Integral, Limit, dan Statistika Lanjut', topic_count: 3 },
-  { id: 12, grade_id: 3, name: 'History', icon: '🏛️', color: '#FF4FA3', description: 'Kemerdekaan Indonesia dan Perang Dunia', topic_count: 2 },
-  { id: 13, grade_id: 3, name: 'English', icon: '🇬🇧', color: '#9B72FF', description: 'Reading Comprehension, Essay, dan TOEFL', topic_count: 2 },
-  { id: 14, grade_id: 3, name: 'Biology', icon: '🧬', color: '#4CAF50', description: 'Genetika, Evolusi, dan Bioteknologi', topic_count: 2 },
-  { id: 15, grade_id: 3, name: 'Chemistry', icon: '⚗️', color: '#FF6B35', description: 'Kimia Organik dan Polimer', topic_count: 2 },
+  { id: 11, grade_id: 3, name: 'Matematika', icon: '➕', color: '#FFD700', description: 'Integral, Limit, dan Statistika Lanjut', topic_count: 1 },
+  { id: 17, grade_id: 3, name: 'Bahasa Indonesia', icon: '📚', color: '#4CAF50', description: 'Surat Lamaran, Teks Editorial, dan Novel', topic_count: 0 },
+  { id: 13, grade_id: 3, name: 'Bahasa Inggris', icon: '🇬🇧', color: '#9B72FF', description: 'Reading Comprehension, Essay, dan TOEFL', topic_count: 1 },
 ]
 
 export const topics = [
@@ -34,59 +28,87 @@ export const topics = [
     id: 1, subject_id: 1, title: 'Aljabar Dasar',
     description: 'Memahami operasi aljabar, persamaan linear, dan fungsi dasar',
     difficulty: 'Easy', duration_minutes: 20, order: 1, stars: 3,
+    min_score: 60, published: true,
   },
   {
     id: 2, subject_id: 1, title: 'Persamaan Kuadrat',
     description: 'Menyelesaikan persamaan kuadrat dengan berbagai metode',
     difficulty: 'Medium', duration_minutes: 25, order: 2, stars: 2,
+    min_score: 60, published: true,
+  },
+  {
+    id: 11, subject_id: 1, title: 'Sistem Persamaan Linear (SPLDV)',
+    description: 'Menyelesaikan SPLDV dengan metode substitusi, eliminasi, dan grafik',
+    difficulty: 'Medium', duration_minutes: 25, order: 3, stars: 0,
+    min_score: 60, published: true,
+  },
+  {
+    id: 12, subject_id: 1, title: 'Fungsi & Relasi',
+    description: 'Memahami domain, kodomain, range, dan notasi fungsi',
+    difficulty: 'Medium', duration_minutes: 25, order: 4, stars: 0,
+    min_score: 60, published: true,
+  },
+  {
+    id: 13, subject_id: 1, title: 'Trigonometri Dasar',
+    description: 'Perbandingan sinus, cosinus, dan tangen pada segitiga siku-siku',
+    difficulty: 'Hard', duration_minutes: 30, order: 5, stars: 0,
+    min_score: 60, published: true,
   },
   // Grade 10 - Bahasa Indonesia
   {
     id: 3, subject_id: 2, title: 'Teks Deskripsi',
     description: 'Memahami struktur dan kaidah teks deskripsi',
     difficulty: 'Easy', duration_minutes: 15, order: 1, stars: 3,
+    min_score: 60, published: true,
   },
   // Grade 10 - Informatics
   {
     id: 4, subject_id: 3, title: 'Algoritma & Flowchart',
     description: 'Memahami konsep algoritma dan representasi flowchart',
     difficulty: 'Easy', duration_minutes: 20, order: 1, stars: 2,
+    min_score: 60, published: true,
   },
   // Grade 11 - Biology
   {
     id: 5, subject_id: 6, title: 'Sel & Jaringan',
     description: 'Struktur sel prokariotik dan eukariotik, jaringan tumbuhan dan hewan',
     difficulty: 'Medium', duration_minutes: 25, order: 1, stars: 3,
+    min_score: 60, published: true,
   },
   // Grade 11 - Physics
   {
     id: 6, subject_id: 7, title: 'Kinematika',
     description: 'Gerak lurus beraturan, berubah beraturan, dan gerak parabola',
     difficulty: 'Medium', duration_minutes: 30, order: 1, stars: 2,
+    min_score: 60, published: true,
   },
   // Grade 11 - Chemistry
   {
     id: 7, subject_id: 8, title: 'Ikatan Kimia',
     description: 'Ikatan ionik, kovalen, kovalen polar, dan logam',
     difficulty: 'Medium', duration_minutes: 25, order: 1, stars: 2,
+    min_score: 60, published: true,
   },
   // Grade 12 - Mathematics
   {
     id: 8, subject_id: 11, title: 'Integral Dasar',
     description: 'Konsep integral tak tentu, integral tentu, dan aplikasinya',
     difficulty: 'Hard', duration_minutes: 35, order: 1, stars: 1,
+    min_score: 60, published: true,
   },
   // Grade 12 - History
   {
     id: 9, subject_id: 12, title: 'Proklamasi Kemerdekaan',
     description: 'Peristiwa menjelang dan sesudah proklamasi 17 Agustus 1945',
     difficulty: 'Easy', duration_minutes: 20, order: 1, stars: 3,
+    min_score: 60, published: true,
   },
   // Grade 12 - English
   {
     id: 10, subject_id: 13, title: 'Reading Comprehension',
     description: 'Strategies for understanding and analyzing English texts',
     difficulty: 'Medium', duration_minutes: 25, order: 1, stars: 2,
+    min_score: 60, published: true,
   },
 ]
 
@@ -441,6 +463,431 @@ Kami bangsa Indonesia dengan ini menjatakan kemerdekaan Indonesia. Hal-hal jang 
 - Don't spend too long on one question`,
     },
   ],
+  2: [ // Persamaan Kuadrat
+    {
+      id: 1, type: 'intro', title: 'Apa itu Persamaan Kuadrat?',
+      content: `Persamaan kuadrat adalah persamaan polinomial berderajat dua dengan bentuk umum:
+
+**ax² + bx + c = 0**, di mana a ≠ 0
+
+**Komponen:**
+- **a** = koefisien x² (tidak boleh nol)
+- **b** = koefisien x
+- **c** = konstanta
+- **x** = variabel yang dicari
+
+**Contoh:** 2x² - 5x + 3 = 0 (a=2, b=-5, c=3)`,
+    },
+    {
+      id: 2, type: 'concepts', title: 'Metode Penyelesaian',
+      content: `**1. Pemfaktoran**
+Ubah ax² + bx + c menjadi (px + q)(rx + s) = 0
+Contoh: x² - 5x + 6 = (x-2)(x-3) = 0 → x = 2 atau x = 3
+
+**2. Rumus Kuadratik (Rumus ABC)**
+x = (-b ± √(b²-4ac)) / 2a
+
+**3. Melengkapi Kuadrat Sempurna**
+x² + bx + c = 0
+x² + bx = -c
+(x + b/2)² = (b/2)² - c
+
+**Diskriminan D = b² - 4ac:**
+- D > 0 → Dua akar real berbeda
+- D = 0 → Dua akar real sama
+- D < 0 → Tidak ada akar real`,
+    },
+    {
+      id: 3, type: 'examples', title: 'Contoh Soal',
+      content: `**Contoh 1: Pemfaktoran**
+Selesaikan x² - 7x + 12 = 0
+
+**Penyelesaian:**
+Cari dua bilangan yang perkaliannya 12 dan jumlahnya -7: (-3) dan (-4)
+x² - 7x + 12 = (x - 3)(x - 4) = 0
+x = 3 atau x = 4 ✓
+
+---
+
+**Contoh 2: Rumus ABC**
+Selesaikan 2x² + 3x - 2 = 0
+
+**Penyelesaian:**
+a=2, b=3, c=-2
+D = 9 - 4(2)(-2) = 9 + 16 = 25
+x = (-3 ± √25) / 4 = (-3 ± 5) / 4
+x₁ = 2/4 = 1/2 atau x₂ = -8/4 = -2 ✓
+
+---
+
+**Contoh 3: Diskriminan**
+Tentukan jenis akar dari x² + 4x + 5 = 0
+D = 16 - 4(1)(5) = 16 - 20 = -4 < 0
+→ Tidak ada akar real`,
+    },
+    {
+      id: 4, type: 'summary', title: 'Ringkasan',
+      content: `✅ **Yang sudah dipelajari:**
+
+1. **Bentuk umum** ax² + bx + c = 0, dengan a ≠ 0
+2. **Pemfaktoran** — cepat jika akar merupakan bilangan bulat
+3. **Rumus ABC** — universal untuk semua persamaan kuadrat
+4. **Diskriminan D = b² - 4ac** — menentukan jenis akar
+
+🎯 **Tips:**
+- Selalu periksa apakah bisa difaktorkan dulu (lebih cepat)
+- Gunakan rumus ABC jika pemfaktoran sulit
+- Verifikasi hasil dengan substitusi ke persamaan asal`,
+    },
+  ],
+  3: [ // Teks Deskripsi
+    {
+      id: 1, type: 'intro', title: 'Pengertian Teks Deskripsi',
+      content: `Teks deskripsi adalah teks yang menggambarkan suatu objek secara detail sehingga pembaca seolah-olah bisa melihat, merasakan, atau mengalami langsung objek yang digambarkan.
+
+**Tujuan Teks Deskripsi:**
+- Memberikan gambaran yang jelas tentang suatu objek
+- Membantu pembaca membayangkan objek yang dijelaskan
+- Menyampaikan kesan atau perasaan penulis tentang objek
+
+**Objek yang Dapat Dideskripsikan:**
+- Orang/tokoh
+- Tempat/lokasi
+- Benda
+- Peristiwa/kejadian
+- Hewan`,
+    },
+    {
+      id: 2, type: 'concepts', title: 'Struktur Teks Deskripsi',
+      content: `**Struktur Teks Deskripsi:**
+
+**1. Identifikasi/Pernyataan Umum**
+Bagian yang menyebutkan nama dan gambaran umum objek yang akan dideskripsikan.
+
+**2. Deskripsi Bagian**
+Penjelasan rinci tentang bagian-bagian objek, karakteristik, ciri-ciri, sifat, dll.
+
+**Ciri Kebahasaan:**
+- Menggunakan kata sifat (adjektif) → indah, luas, tinggi
+- Menggunakan kata kerja aktif → berdiri, terletak, mengalir
+- Menggunakan perincian yang spesifik → "setinggi 10 meter"
+- Menggunakan majas (perumpamaan, personifikasi)
+- Kalimat deskriptif yang detail`,
+    },
+    {
+      id: 3, type: 'examples', title: 'Contoh Teks Deskripsi',
+      content: `**Contoh Teks Deskripsi: Pantai Parangtritis**
+
+*Pantai Parangtritis adalah salah satu pantai terindah di Yogyakarta. Pantai ini terletak sekitar 27 km di selatan kota Yogyakarta.*
+
+*Hamparan pasir hitam yang luas membentang sepanjang pantai. Ombak besar berwarna keabu-abuan memecah di tepi pantai dengan suara gemuruh yang kuat. Di kejauhan, bukit-bukit kapur berdiri kokoh seperti penjaga setia pantai.*
+
+**Analisis:**
+- Identifikasi: "Pantai Parangtritis adalah salah satu pantai terindah..."
+- Deskripsi: warna pasir, ombak, bukit kapur
+- Kata sifat: indah, besar, keabu-abuan, kokoh
+- Majas: "seperti penjaga setia" (simile)`,
+    },
+    {
+      id: 4, type: 'summary', title: 'Ringkasan',
+      content: `✅ **Poin Kunci Teks Deskripsi:**
+
+1. **Tujuan** — menggambarkan objek secara detail agar pembaca seolah mengalami langsung
+2. **Struktur** — Identifikasi → Deskripsi Bagian
+3. **Ciri Bahasa** — kata sifat, perincian spesifik, majas
+4. **Objek** — orang, tempat, benda, hewan, peristiwa
+
+🎯 **Tips Menulis Teks Deskripsi:**
+- Gunakan indra (penglihatan, pendengaran, penciuman) untuk mendeskripsikan
+- Berikan detail yang spesifik dan konkret
+- Susun deskripsi dari umum ke khusus`,
+    },
+  ],
+  4: [ // Algoritma & Flowchart
+    {
+      id: 1, type: 'intro', title: 'Pengertian Algoritma',
+      content: `**Algoritma** adalah urutan langkah-langkah yang terstruktur dan logis untuk menyelesaikan suatu masalah.
+
+**Ciri-ciri Algoritma yang Baik:**
+- **Finiteness** — memiliki titik akhir yang jelas
+- **Definiteness** — setiap instruksi jelas dan tidak ambigu
+- **Input** — memiliki nol atau lebih masukan
+- **Output** — menghasilkan satu atau lebih keluaran
+- **Effectiveness** — setiap instruksi dapat dilaksanakan
+
+**Contoh Algoritma Sehari-hari:**
+Memasak mie instan → rebus air → masukkan mie → tunggu 3 menit → tiriskan → tambahkan bumbu → sajikan`,
+    },
+    {
+      id: 2, type: 'concepts', title: 'Flowchart (Diagram Alir)',
+      content: `**Flowchart** adalah representasi visual dari algoritma menggunakan simbol-simbol standar.
+
+**Simbol-simbol Utama Flowchart:**
+
+| Simbol | Bentuk | Fungsi |
+|--------|--------|--------|
+| Terminal | Oval | Mulai/Selesai |
+| Proses | Persegi Panjang | Operasi/Perhitungan |
+| Keputusan | Belah Ketupat | Percabangan (Ya/Tidak) |
+| Input/Output | Jajargenjang | Baca/Tulis data |
+| Panah | Garis panah | Alur eksekusi |
+
+**Jenis Struktur:**
+- **Sequence** — berurutan dari atas ke bawah
+- **Selection** — percabangan (IF-THEN-ELSE)
+- **Iteration** — perulangan (LOOP)`,
+    },
+    {
+      id: 3, type: 'examples', title: 'Contoh Algoritma & Flowchart',
+      content: `**Algoritma: Menentukan Bilangan Genap atau Ganjil**
+
+1. Mulai
+2. Masukkan bilangan N
+3. Hitung sisa pembagian: sisa = N MOD 2
+4. Jika sisa = 0, maka tampilkan "Genap"
+5. Jika tidak, tampilkan "Ganjil"
+6. Selesai
+
+**Pseudocode:**
+\`\`\`
+BEGIN
+  READ N
+  IF N MOD 2 = 0 THEN
+    PRINT "Genap"
+  ELSE
+    PRINT "Ganjil"
+  END IF
+END
+\`\`\`
+
+**Kompleksitas:**
+- Algoritma sederhana: O(1) — waktu konstan
+- Algoritma linear: O(n) — waktu bertambah linear`,
+    },
+    {
+      id: 4, type: 'summary', title: 'Ringkasan',
+      content: `✅ **Yang sudah dipelajari:**
+
+1. **Algoritma** — langkah logis untuk menyelesaikan masalah (Finite, Definite, Input, Output, Effective)
+2. **Flowchart** — representasi visual algoritma dengan simbol standar
+3. **Simbol Utama** — Oval (Terminal), Persegi (Proses), Belah Ketupat (Keputusan)
+4. **Struktur** — Sequence, Selection, Iteration
+
+🎯 **Penting diingat:**
+- Algoritma harus memiliki awal dan akhir yang jelas
+- Setiap langkah harus dapat dilaksanakan
+- Flowchart harus mengikuti simbol standar ISO`,
+    },
+  ],
+  6: [ // Kinematika
+    {
+      id: 1, type: 'intro', title: 'Pengertian Kinematika',
+      content: `**Kinematika** adalah cabang fisika yang mempelajari gerak benda tanpa memperhatikan penyebab gerak tersebut (gaya).
+
+**Besaran-besaran dalam Kinematika:**
+- **Posisi (x)** — letak benda dalam koordinat (meter)
+- **Perpindahan (Δx)** — perubahan posisi dari awal ke akhir (m)
+- **Jarak (d)** — panjang lintasan yang ditempuh (m)
+- **Kecepatan (v)** — laju perpindahan (m/s)
+- **Percepatan (a)** — perubahan kecepatan per satuan waktu (m/s²)
+
+**Perbedaan Jarak dan Perpindahan:**
+- Jarak = skalar (hanya besar)
+- Perpindahan = vektor (besar dan arah)`,
+    },
+    {
+      id: 2, type: 'concepts', title: 'Jenis-jenis Gerak',
+      content: `**1. Gerak Lurus Beraturan (GLB)**
+- Kecepatan konstan, percepatan = 0
+- v = s/t
+- Contoh: mobil di jalan tol dengan kecepatan tetap
+
+**2. Gerak Lurus Berubah Beraturan (GLBB)**
+- Percepatan konstan (a = konstan)
+- Rumus:
+  - vₜ = v₀ + at
+  - s = v₀t + ½at²
+  - vₜ² = v₀² + 2as
+
+**3. Gerak Parabola**
+- Kombinasi GLB (horizontal) dan GLBB (vertikal)
+- Contoh: bola yang dilempar miring
+- vₓ = v₀ cos θ (komponen horizontal, konstan)
+- vᵧ = v₀ sin θ - gt (komponen vertikal)`,
+    },
+    {
+      id: 3, type: 'examples', title: 'Contoh Soal',
+      content: `**Contoh 1: GLB**
+Mobil bergerak dengan kecepatan 72 km/jam. Berapa jarak yang ditempuh dalam 2 menit?
+
+**Penyelesaian:**
+v = 72 km/jam = 20 m/s, t = 2 menit = 120 s
+s = v × t = 20 × 120 = **2400 m** ✓
+
+---
+
+**Contoh 2: GLBB**
+Sepeda motor bergerak dengan v₀ = 10 m/s, percepatan a = 2 m/s². Kecepatan setelah 5 detik?
+
+**Penyelesaian:**
+vₜ = v₀ + at = 10 + 2(5) = **20 m/s** ✓
+
+Jarak: s = v₀t + ½at² = 10(5) + ½(2)(25) = 50 + 25 = **75 m** ✓
+
+---
+
+**Contoh 3: Jatuh Bebas**
+Benda jatuh dari ketinggian 80 m. Waktu yang diperlukan (g = 10 m/s²)?
+
+h = ½gt² → 80 = ½(10)t² → t² = 16 → **t = 4 s** ✓`,
+    },
+    {
+      id: 4, type: 'summary', title: 'Ringkasan',
+      content: `✅ **Yang sudah dipelajari:**
+
+| Jenis Gerak | Percepatan | Rumus Utama |
+|-------------|-----------|-------------|
+| GLB | a = 0 | s = v.t |
+| GLBB | a = konstan | vₜ = v₀ + at |
+| Jatuh bebas | a = g | h = ½gt² |
+
+🎯 **Tips Mengerjakan:**
+- Identifikasi jenis gerak terlebih dahulu
+- Tuliskan besaran yang diketahui dan ditanya
+- Pilih rumus yang tepat
+- Perhatikan satuan (konversi km/jam → m/s: bagi 3,6)`,
+    },
+  ],
+  7: [ // Ikatan Kimia
+    {
+      id: 1, type: 'intro', title: 'Pengertian Ikatan Kimia',
+      content: `**Ikatan kimia** adalah gaya tarik-menarik yang menghubungkan atom-atom dalam suatu molekul atau senyawa.
+
+**Mengapa Atom Berikatan?**
+Atom berikatan untuk mencapai konfigurasi elektron yang stabil (seperti gas mulia / oktet penuh).
+
+**Aturan Oktet:**
+Atom-atom cenderung membentuk ikatan hingga memiliki 8 elektron di kulit terluar.
+
+**Jenis-jenis Ikatan:**
+1. Ikatan Ion
+2. Ikatan Kovalen
+3. Ikatan Kovalen Polar
+4. Ikatan Logam`,
+    },
+    {
+      id: 2, type: 'concepts', title: 'Jenis Ikatan Kimia',
+      content: `**1. Ikatan Ion**
+- Terjadi antara logam dan non-logam
+- Transfer elektron dari logam ke non-logam
+- Contoh: NaCl (Na⁺ + Cl⁻)
+- Sifat: titik didih tinggi, larut dalam air, dapat menghantarkan listrik (larutan)
+
+**2. Ikatan Kovalen**
+- Terjadi antara dua non-logam
+- Pemakaian elektron bersama
+- Kovalen tunggal: H₂, Cl₂
+- Kovalen rangkap dua: O₂ (O=O)
+- Kovalen rangkap tiga: N₂ (N≡N)
+
+**3. Ikatan Kovalen Polar**
+- Pemakaian elektron tidak merata
+- Contoh: HCl, H₂O
+- Memiliki dipol (δ+ dan δ-)
+
+**4. Ikatan Logam**
+- Antar atom logam
+- Elektron bergerak bebas ("lautan elektron")
+- Sifat: konduktor listrik, mengkilap, dapat ditempa`,
+    },
+    {
+      id: 3, type: 'examples', title: 'Contoh Ikatan',
+      content: `**Contoh: Ikatan Ion — NaCl (Garam Dapur)**
+
+Na: 2, 8, 1 → melepas 1 elektron → Na⁺
+Cl: 2, 8, 7 → menerima 1 elektron → Cl⁻
+Na⁺ + Cl⁻ → NaCl (ikatan ionik) ✓
+
+---
+
+**Contoh: Ikatan Kovalen — H₂O (Air)**
+
+O memiliki 6 elektron valensi, butuh 2 lagi
+H memiliki 1 elektron valensi, butuh 1 lagi
+O berbagi 2 elektron dengan 2 atom H
+Sudut ikatan H-O-H ≈ 104,5°
+
+---
+
+**Perbedaan Utama:**
+
+| Sifat | Ion | Kovalen |
+|-------|-----|---------|
+| Jenis atom | Logam + Non-logam | Non-logam + Non-logam |
+| Proses | Transfer e⁻ | Berbagi e⁻ |
+| Larutan | Konduktor | Non-konduktor |
+| Contoh | NaCl, MgO | H₂O, CO₂ |`,
+    },
+    {
+      id: 4, type: 'summary', title: 'Ringkasan',
+      content: `✅ **Poin Kunci Ikatan Kimia:**
+
+1. **Ikatan Ion** — transfer elektron, logam + non-logam (NaCl)
+2. **Ikatan Kovalen** — pemakaian bersama, non-logam + non-logam (H₂)
+3. **Ikatan Kovalen Polar** — pemakaian tidak merata (HCl, H₂O)
+4. **Ikatan Logam** — lautan elektron, antar logam
+
+🎯 **Cara Cepat Menentukan Jenis Ikatan:**
+- Logam + Non-logam → Ion
+- Non-logam + Non-logam → Kovalen
+- Perbedaan elektronegativitas besar → Polar
+- Sesama logam → Ikatan Logam`,
+    },
+  ],
+  11: [ // SPLDV
+    {
+      id: 1, type: 'intro', title: 'Pengenalan SPLDV', order: 1,
+      content: `# Sistem Persamaan Linear Dua Variabel (SPLDV)
+
+SPLDV terdiri dari dua persamaan linear yang memiliki dua variabel (biasanya x dan y).
+
+**Bentuk Umum:**
+- a₁x + b₁y = c₁
+- a₂x + b₂y = c₂`,
+    },
+    {
+      id: 2, type: 'concepts', title: 'Metode Penyelesaian', order: 2,
+      content: `# Metode Menyelesaikan SPLDV
+
+- **Substitusi**: Mengganti salah satu variabel dari persamaan satu ke persamaan lain.
+- **Eliminasi**: Menghilangkan salah satu variabel dengan menjumlahkan atau mengurangkan kedua persamaan.
+- **Campuran**: Gabungan eliminasi lalu substitusi.`,
+    },
+  ],
+  12: [ // Fungsi & Relasi
+    {
+      id: 1, type: 'intro', title: 'Pengenalan Relasi & Fungsi', order: 1,
+      content: `# Relasi dan Fungsi
+
+**Relasi** adalah hubungan antara anggota himpunan A ke himpunan B.
+**Fungsi (Pemetaan)** adalah relasi khusus di mana setiap anggota A berpasangan dengan **tepat satu** anggota B.
+
+- **Domain**: Daerah asal (Himpunan A)
+- **Kodomain**: Daerah kawan (Himpunan B)
+- **Range**: Daerah hasil`,
+    },
+  ],
+  13: [ // Trigonometri Dasar
+    {
+      id: 1, type: 'intro', title: 'Perbandingan Trigonometri', order: 1,
+      content: `# Trigonometri Segitiga Siku-Siku
+
+Untuk sudut θ pada segitiga siku-siku:
+- **sin θ** = Sisi Depan / Sisi Miring (DeMi)
+- **cos θ** = Sisi Samping / Sisi Miring (SaMi)
+- **tan θ** = Sisi Depan / Sisi Samping (DeSa)`,
+    },
+  ],
 }
 
 // Questions - answers NOT exposed (checked server-side or with hash)
@@ -674,6 +1121,329 @@ export const questions = {
       explanation: 'Descriptive text follows the Identification (what/who) → Description (characteristics) structure.',
     },
   ],
+  2: [ // Persamaan Kuadrat
+    {
+      id: 1, type: 'multiple_choice',
+      question: 'Bentuk umum persamaan kuadrat adalah...',
+      options: ['ax + b = 0', 'ax² + bx + c = 0', 'ax³ + bx² + c = 0', 'a + b + c = 0'],
+      correct_index: 1,
+      explanation: 'Persamaan kuadrat memiliki derajat 2 dengan bentuk umum ax² + bx + c = 0, di mana a ≠ 0.',
+    },
+    {
+      id: 2, type: 'multiple_choice',
+      question: 'Selesaikan x² - 5x + 6 = 0. Nilai x adalah...',
+      options: ['x = 2 atau x = 3', 'x = -2 atau x = -3', 'x = 1 atau x = 6', 'x = -1 atau x = -6'],
+      correct_index: 0,
+      explanation: 'Faktorkan: (x-2)(x-3) = 0, sehingga x = 2 atau x = 3.',
+    },
+    {
+      id: 3, type: 'multiple_choice',
+      question: 'Jika D = b² - 4ac < 0, maka persamaan kuadrat memiliki...',
+      options: ['Dua akar real berbeda', 'Dua akar real sama', 'Tidak ada akar real', 'Satu akar real'],
+      correct_index: 2,
+      explanation: 'Jika diskriminan D < 0, persamaan kuadrat tidak memiliki akar real (akar imaginer).',
+    },
+    {
+      id: 4, type: 'multiple_choice',
+      question: 'Rumus kuadratik (Rumus ABC) adalah...',
+      options: ['x = -b/2a', 'x = (-b ± √D) / 2a', 'x = √(b² - 4ac)', 'x = b/a'],
+      correct_index: 1,
+      explanation: 'Rumus ABC: x = (-b ± √(b²-4ac)) / 2a, di mana D = b²-4ac adalah diskriminan.',
+    },
+    {
+      id: 5, type: 'drag_drop',
+      question: 'Pasangkan nilai diskriminan dengan jenis akarnya',
+      items: ['D > 0', 'D = 0', 'D < 0', 'a = 0'],
+      targets: [
+        'Bukan persamaan kuadrat',
+        'Dua akar real berbeda',
+        'Tidak ada akar real',
+        'Dua akar real sama (kembar)',
+      ],
+      correct_pairs: { 0: 1, 1: 3, 2: 2, 3: 0 },
+      explanation: 'D>0: 2 akar berbeda, D=0: 2 akar sama, D<0: tidak ada akar real, a=0: bukan persamaan kuadrat.',
+    },
+  ],
+  3: [ // Teks Deskripsi
+    {
+      id: 1, type: 'multiple_choice',
+      question: 'Tujuan utama teks deskripsi adalah...',
+      options: [
+        'Menceritakan rangkaian peristiwa',
+        'Menggambarkan objek secara detail',
+        'Meyakinkan pembaca tentang suatu pendapat',
+        'Menjelaskan proses terjadinya sesuatu',
+      ],
+      correct_index: 1,
+      explanation: 'Teks deskripsi bertujuan menggambarkan objek secara detail sehingga pembaca seolah melihat/merasakan langsung.',
+    },
+    {
+      id: 2, type: 'multiple_choice',
+      question: 'Struktur teks deskripsi yang benar adalah...',
+      options: [
+        'Orientasi → Komplikasi → Resolusi',
+        'Tesis → Argumen → Penegasan',
+        'Identifikasi → Deskripsi Bagian',
+        'Abstrak → Orientasi → Krisis → Reaksi',
+      ],
+      correct_index: 2,
+      explanation: 'Teks deskripsi memiliki struktur: Identifikasi (gambaran umum) → Deskripsi Bagian (rincian objek).',
+    },
+    {
+      id: 3, type: 'multiple_choice',
+      question: 'Ciri kebahasaan teks deskripsi adalah...',
+      options: [
+        'Banyak konjungsi temporal',
+        'Menggunakan kata sifat yang detail',
+        'Banyak kalimat perintah',
+        'Menggunakan data dan fakta statistik',
+      ],
+      correct_index: 1,
+      explanation: 'Teks deskripsi menggunakan banyak kata sifat (adjektif) untuk menggambarkan karakteristik objek.',
+    },
+    {
+      id: 4, type: 'multiple_choice',
+      question: '"Pantai itu berpasir putih seperti kapas, airnya biru jernih bagaikan kristal." Kalimat ini termasuk bagian...',
+      options: ['Identifikasi', 'Deskripsi bagian', 'Komplikasi', 'Simpulan'],
+      correct_index: 1,
+      explanation: 'Kalimat tersebut mendeskripsikan ciri-ciri pantai secara rinci, sehingga termasuk bagian Deskripsi.',
+    },
+    {
+      id: 5, type: 'multiple_choice',
+      question: 'Majas yang digunakan dalam kalimat "bukit berdiri kokoh seperti penjaga setia" adalah...',
+      options: ['Metafora', 'Personifikasi', 'Simile (Perumpamaan)', 'Hiperbola'],
+      correct_index: 2,
+      explanation: 'Kata "seperti" menunjukkan majas simile (perumpamaan), membandingkan bukit dengan penjaga menggunakan kata pembanding.',
+    },
+  ],
+  4: [ // Algoritma & Flowchart
+    {
+      id: 1, type: 'multiple_choice',
+      question: 'Algoritma adalah...',
+      options: [
+        'Program komputer yang berjalan otomatis',
+        'Urutan langkah-langkah logis untuk menyelesaikan masalah',
+        'Bahasa pemrograman tingkat tinggi',
+        'Diagram yang menggambarkan sistem komputer',
+      ],
+      correct_index: 1,
+      explanation: 'Algoritma adalah urutan langkah-langkah yang terstruktur dan logis untuk menyelesaikan suatu masalah.',
+    },
+    {
+      id: 2, type: 'multiple_choice',
+      question: 'Simbol belah ketupat dalam flowchart digunakan untuk...',
+      options: ['Proses/operasi', 'Input/Output', 'Percabangan/Keputusan', 'Mulai/Selesai'],
+      correct_index: 2,
+      explanation: 'Simbol belah ketupat (diamond) dalam flowchart digunakan untuk percabangan atau keputusan (IF-THEN).',
+    },
+    {
+      id: 3, type: 'multiple_choice',
+      question: 'Simbol OVAL dalam flowchart digunakan untuk...',
+      options: ['Proses/perhitungan', 'Input/Output data', 'Terminal (Mulai/Selesai)', 'Percabangan'],
+      correct_index: 2,
+      explanation: 'Simbol oval (terminal) digunakan untuk menandai titik Mulai (Start) dan Selesai (End) dari flowchart.',
+    },
+    {
+      id: 4, type: 'drag_drop',
+      question: 'Pasangkan simbol flowchart dengan fungsinya',
+      items: ['Oval', 'Persegi Panjang', 'Belah Ketupat', 'Jajargenjang'],
+      targets: [
+        'Input atau Output data',
+        'Terminal (Mulai/Selesai)',
+        'Proses atau Perhitungan',
+        'Percabangan (Ya/Tidak)',
+      ],
+      correct_pairs: { 0: 1, 1: 2, 2: 3, 3: 0 },
+      explanation: 'Oval=Terminal, Persegi=Proses, Belah Ketupat=Keputusan, Jajargenjang=Input/Output.',
+    },
+    {
+      id: 5, type: 'multiple_choice',
+      question: 'Ciri algoritma yang baik adalah KECUALI...',
+      options: ['Finite (memiliki akhir)', 'Definite (instruksi jelas)', 'Infinite (tak terbatas)', 'Effective (dapat dilaksanakan)'],
+      correct_index: 2,
+      explanation: 'Algoritma yang baik harus Finite (memiliki akhir), bukan Infinite (tak terbatas). Algoritma yang tidak berakhir adalah bug (infinite loop).',
+    },
+  ],
+  6: [ // Kinematika
+    {
+      id: 1, type: 'multiple_choice',
+      question: 'Gerak Lurus Beraturan (GLB) memiliki ciri...',
+      options: [
+        'Kecepatan berubah, percepatan konstan',
+        'Kecepatan konstan, percepatan nol',
+        'Kecepatan dan percepatan berubah',
+        'Kecepatan nol, percepatan konstan',
+      ],
+      correct_index: 1,
+      explanation: 'GLB (Gerak Lurus Beraturan) ditandai dengan kecepatan yang tetap/konstan dan percepatan = 0.',
+    },
+    {
+      id: 2, type: 'multiple_choice',
+      question: 'Rumus untuk GLBB (Gerak Lurus Berubah Beraturan) adalah...',
+      options: ['v = s/t', 'vₜ = v₀ + at', 'F = ma', 'P = mv'],
+      correct_index: 1,
+      explanation: 'Rumus GLBB: vₜ = v₀ + at, di mana vₜ=kecepatan akhir, v₀=kecepatan awal, a=percepatan, t=waktu.',
+    },
+    {
+      id: 3, type: 'multiple_choice',
+      question: 'Sepeda motor mulai dari diam (v₀=0), percepatan 3 m/s². Kecepatan setelah 4 detik?',
+      options: ['8 m/s', '10 m/s', '12 m/s', '15 m/s'],
+      correct_index: 2,
+      explanation: 'vₜ = v₀ + at = 0 + 3×4 = 12 m/s.',
+    },
+    {
+      id: 4, type: 'multiple_choice',
+      question: 'Perbedaan jarak dan perpindahan adalah...',
+      options: [
+        'Keduanya sama saja',
+        'Jarak = skalar, Perpindahan = vektor',
+        'Jarak = vektor, Perpindahan = skalar',
+        'Jarak selalu lebih kecil dari perpindahan',
+      ],
+      correct_index: 1,
+      explanation: 'Jarak adalah besaran skalar (hanya memiliki besar), sedangkan perpindahan adalah besaran vektor (memiliki besar dan arah).',
+    },
+    {
+      id: 5, type: 'drag_drop',
+      question: 'Pasangkan jenis gerak dengan cirinya',
+      items: ['GLB', 'GLBB', 'Jatuh Bebas', 'Gerak Parabola'],
+      targets: [
+        'Percepatan = g ke bawah, v₀ = 0',
+        'Kecepatan konstan, a = 0',
+        'Kombinasi GLB horizontal + GLBB vertikal',
+        'Percepatan konstan, kecepatan berubah',
+      ],
+      correct_pairs: { 0: 1, 1: 3, 2: 0, 3: 2 },
+      explanation: 'GLB: v konstan, a=0. GLBB: a konstan. Jatuh bebas: a=g. Parabola: gabungan GLB+GLBB.',
+    },
+  ],
+  7: [ // Ikatan Kimia
+    {
+      id: 1, type: 'multiple_choice',
+      question: 'Ikatan ion terbentuk antara...',
+      options: [
+        'Dua atom non-logam',
+        'Dua atom logam',
+        'Atom logam dan non-logam',
+        'Dua atom yang sama',
+      ],
+      correct_index: 2,
+      explanation: 'Ikatan ion terbentuk melalui transfer elektron antara atom logam (melepas elektron) dan non-logam (menerima elektron).',
+    },
+    {
+      id: 2, type: 'multiple_choice',
+      question: 'H₂O (air) memiliki jenis ikatan...',
+      options: ['Ikatan ion', 'Ikatan kovalen polar', 'Ikatan logam', 'Ikatan hidrogen'],
+      correct_index: 1,
+      explanation: 'Air (H₂O) memiliki ikatan kovalen polar karena O dan H sama-sama non-logam, namun pemakaian elektron tidak merata (O lebih elektronegatif).',
+    },
+    {
+      id: 3, type: 'multiple_choice',
+      question: 'Aturan Oktet menyatakan bahwa atom cenderung...',
+      options: [
+        'Memiliki 8 proton',
+        'Membentuk 8 ikatan',
+        'Memiliki 8 elektron di kulit terluar',
+        'Memiliki massa atom 8',
+      ],
+      correct_index: 2,
+      explanation: 'Aturan Oktet: atom-atom cenderung berikatan hingga memiliki 8 elektron di kulit terluarnya (seperti konfigurasi gas mulia).',
+    },
+    {
+      id: 4, type: 'drag_drop',
+      question: 'Pasangkan senyawa dengan jenis ikatannya',
+      items: ['NaCl', 'H₂', 'HCl', 'Fe (besi)'],
+      targets: [
+        'Ikatan Kovalen Polar',
+        'Ikatan Ion',
+        'Ikatan Logam',
+        'Ikatan Kovalen Non-polar',
+      ],
+      correct_pairs: { 0: 1, 1: 3, 2: 0, 3: 2 },
+      explanation: 'NaCl=Ion, H₂=Kovalen Non-polar, HCl=Kovalen Polar, Fe=Logam.',
+    },
+    {
+      id: 5, type: 'multiple_choice',
+      question: 'Ikatan logam terjadi karena...',
+      options: [
+        'Transfer elektron antara atom logam',
+        'Elektron bergerak bebas ("lautan elektron")',
+        'Pemakaian elektron secara bersama',
+        'Pembentukan ion positif dan negatif',
+      ],
+      correct_index: 1,
+      explanation: 'Ikatan logam terjadi karena elektron valensi bergerak bebas di antara ion-ion logam positif, membentuk "lautan elektron".',
+    },
+  ],
+  11: [ // SPLDV
+    {
+      id: 1, type: 'multiple_choice',
+      question: 'Jika x + y = 10 dan x - y = 2, maka nilai x adalah...',
+      options: ['4', '5', '6', '8'],
+      correct_index: 2,
+      explanation: 'Jumlahkan kedua persamaan: 2x = 12, sehingga x = 6.',
+    },
+    {
+      id: 2, type: 'multiple_choice',
+      question: 'Dari soal x + y = 10 dan x = 6, maka nilai y adalah...',
+      options: ['2', '4', '6', '8'],
+      correct_index: 1,
+      explanation: 'Substitusi x = 6 ke x + y = 10 → 6 + y = 10 → y = 4.',
+    },
+    {
+      id: 3, type: 'multiple_choice',
+      question: 'Metode yang menghilangkan salah satu variabel dengan menjumlah/mengurang persamaan disebut...',
+      options: ['Substitusi', 'Eliminasi', 'Faktorisasi', 'Grafik'],
+      correct_index: 1,
+      explanation: 'Eliminasi berarti menghilangkan salah satu variabel.',
+    },
+  ],
+  12: [ // Fungsi & Relasi
+    {
+      id: 1, type: 'multiple_choice',
+      question: 'Diketahui f(x) = 2x + 3. Nilai dari f(4) adalah...',
+      options: ['8', '10', '11', '14'],
+      correct_index: 2,
+      explanation: 'f(4) = 2(4) + 3 = 8 + 3 = 11.',
+    },
+    {
+      id: 2, type: 'multiple_choice',
+      question: 'Himpunan daerah asal dalam suatu fungsi disebut...',
+      options: ['Kodomain', 'Range', 'Domain', 'Relasi'],
+      correct_index: 2,
+      explanation: 'Domain adalah daerah asal, Kodomain daerah kawan, dan Range daerah hasil.',
+    },
+    {
+      id: 3, type: 'multiple_choice',
+      question: 'Jika f(x) = x² - 1, maka nilai f(3) adalah...',
+      options: ['6', '8', '9', '10'],
+      correct_index: 1,
+      explanation: 'f(3) = 3² - 1 = 9 - 1 = 8.',
+    },
+  ],
+  13: [ // Trigonometri Dasar
+    {
+      id: 1, type: 'multiple_choice',
+      question: 'Pada segitiga siku-siku, perbandingan sin θ adalah...',
+      options: ['Samping / Miring', 'Depan / Miring', 'Depan / Samping', 'Miring / Depan'],
+      correct_index: 1,
+      explanation: 'sin θ = Depan / Miring (DeMi).',
+    },
+    {
+      id: 2, type: 'multiple_choice',
+      question: 'Nilai dari sin 30° adalah...',
+      options: ['0', '1/2', '1/2 √2', '1/2 √3'],
+      correct_index: 1,
+      explanation: 'Sudut istimewa sin 30° = 1/2.',
+    },
+    {
+      id: 3, type: 'multiple_choice',
+      question: 'Nilai dari tan 45° adalah...',
+      options: ['0', '1/2', '1', '√3'],
+      correct_index: 2,
+      explanation: 'tan 45° = sin 45° / cos 45° = 1.',
+    },
+  ],
 }
 
 export const miniGameContent = {
@@ -802,13 +1572,158 @@ export const miniGameContent = {
       ], correct: 2 },
     ],
   },
+  2: { // Persamaan Kuadrat
+    wordCatch: {
+      instruction: 'Tangkap kata yang berkaitan dengan PERSAMAAN KUADRAT!',
+      correctWords: ['kuadrat', 'akar', 'diskriminan', 'faktor', 'parabola', 'koefisien'],
+      incorrectWords: ['linear', 'kubik', 'logaritma', 'matriks', 'vektor', 'integral'],
+    },
+    memoryMatch: {
+      pairs: [
+        { front: 'D > 0', back: '2 akar real berbeda' },
+        { front: 'D = 0', back: '2 akar real sama' },
+        { front: 'D < 0', back: 'Tidak ada akar real' },
+        { front: 'Rumus ABC', back: 'x = (-b ± √D) / 2a' },
+        { front: 'Pemfaktoran', back: '(x-a)(x-b) = 0' },
+        { front: 'D = b²-4ac', back: 'Diskriminan' },
+      ],
+    },
+    trivia: [
+      { question: 'x² - 4 = 0, nilai x?', options: ['x = ±4', 'x = ±2', 'x = 2', 'x = -4'], correct: 1 },
+      { question: 'Persamaan x² + 2x + 1 = 0 memiliki...', options: ['2 akar berbeda', '2 akar sama', 'Tanpa akar real', '1 akar'], correct: 1 },
+      { question: 'D = b² - 4ac disebut...', options: ['Koefisien', 'Diskriminan', 'Determinan', 'Konstan'], correct: 1 },
+      { question: 'Faktor dari x² - 9 = 0?', options: ['(x+3)(x+3)', '(x-3)(x+3)', '(x-9)(x+1)', '(x+9)(x-1)'], correct: 1 },
+      { question: 'Rumus ABC digunakan untuk...', options: ['GLB', 'Persamaan Kuadrat', 'Himpunan', 'Vektor'], correct: 1 },
+    ],
+  },
+  3: { // Teks Deskripsi
+    wordCatch: {
+      instruction: 'Tangkap kata yang merupakan KATA SIFAT (Adjektif) untuk deskripsi!',
+      correctWords: ['indah', 'luas', 'tinggi', 'cerah', 'kokoh', 'jernih'],
+      incorrectWords: ['berlari', 'makan', 'tidur', 'tetapi', 'karena', 'selain'],
+    },
+    memoryMatch: {
+      pairs: [
+        { front: 'Identifikasi', back: 'Gambaran umum objek' },
+        { front: 'Deskripsi', back: 'Rincian karakteristik' },
+        { front: 'Kata sifat', back: 'Adjektif → indah, luas' },
+        { front: 'Simile', back: 'Perumpamaan (seperti)' },
+        { front: 'Personifikasi', back: 'Benda = sifat manusia' },
+        { front: 'Metafora', back: 'Perbandingan langsung' },
+      ],
+    },
+    trivia: [
+      { question: 'Struktur teks deskripsi adalah...', options: ['Orientasi-Komplikasi', 'Identifikasi-Deskripsi', 'Tesis-Argumen', 'Abstrak-Isi'], correct: 1 },
+      { question: 'Majas "waktu berlari cepat" termasuk...', options: ['Simile', 'Hiperbola', 'Personifikasi', 'Metafora'], correct: 2 },
+      { question: 'Kata yang menunjukkan ciri objek disebut...', options: ['Kata kerja', 'Kata sifat', 'Kata keterangan', 'Kata benda'], correct: 1 },
+      { question: 'Tujuan teks deskripsi adalah...', options: ['Menceritakan kisah', 'Menggambarkan objek detail', 'Meyakinkan pembaca', 'Menjelaskan proses'], correct: 1 },
+      { question: 'Bagian teks deskripsi yang menyebutkan nama objek adalah...', options: ['Deskripsi', 'Identifikasi', 'Komplikasi', 'Penegasan'], correct: 1 },
+    ],
+  },
+  4: { // Algoritma & Flowchart
+    wordCatch: {
+      instruction: 'Tangkap kata yang berkaitan dengan ALGORITMA & FLOWCHART!',
+      correctWords: ['Algoritma', 'Flowchart', 'Input', 'Output', 'Loop', 'Proses'],
+      incorrectWords: ['Fotosintesis', 'Integral', 'Proklamasi', 'Osmosis', 'Ekosistem', 'Trigonometri'],
+    },
+    memoryMatch: {
+      pairs: [
+        { front: 'Oval', back: 'Terminal (Mulai/Selesai)' },
+        { front: 'Belah Ketupat', back: 'Percabangan (Ya/Tidak)' },
+        { front: 'Persegi Panjang', back: 'Proses/Operasi' },
+        { front: 'Jajargenjang', back: 'Input atau Output' },
+        { front: 'Sequence', back: 'Alur berurutan' },
+        { front: 'Iteration', back: 'Perulangan/Loop' },
+      ],
+    },
+    trivia: [
+      { question: 'Simbol flowchart untuk keputusan adalah...', options: ['Oval', 'Persegi', 'Belah Ketupat', 'Jajargenjang'], correct: 2 },
+      { question: 'Ciri algoritma yang baik: memiliki akhir yang jelas disebut...', options: ['Definite', 'Finite', 'Effective', 'Input'], correct: 1 },
+      { question: 'IF-THEN-ELSE dalam algoritma termasuk struktur...', options: ['Sequence', 'Selection', 'Iteration', 'Procedure'], correct: 1 },
+      { question: 'Simbol OVAL dalam flowchart untuk...', options: ['Proses', 'Keputusan', 'Input', 'Terminal'], correct: 3 },
+      { question: 'Algoritma yang tidak pernah berhenti disebut...', options: ['Finite loop', 'Infinite loop', 'Recursive', 'Definite'], correct: 1 },
+    ],
+  },
+  6: { // Kinematika
+    wordCatch: {
+      instruction: 'Tangkap kata yang merupakan besaran dalam KINEMATIKA!',
+      correctWords: ['Kecepatan', 'Percepatan', 'Perpindahan', 'Jarak', 'Waktu', 'Posisi'],
+      incorrectWords: ['Massa', 'Suhu', 'Tekanan', 'Gaya', 'Muatan', 'Arus'],
+    },
+    memoryMatch: {
+      pairs: [
+        { front: 'GLB', back: 'Kecepatan konstan, a=0' },
+        { front: 'GLBB', back: 'Percepatan konstan' },
+        { front: 'Jatuh Bebas', back: 'a = g = 10 m/s²' },
+        { front: 'vₜ = v₀ + at', back: 'Rumus GLBB' },
+        { front: 'Jarak', back: 'Besaran skalar' },
+        { front: 'Perpindahan', back: 'Besaran vektor' },
+      ],
+    },
+    trivia: [
+      { question: 'GLB adalah gerak dengan...', options: ['Percepatan konstan', 'Kecepatan konstan', 'Kecepatan berubah', 'Percepatan berubah'], correct: 1 },
+      { question: 'Rumus GLBB vₜ = v₀ + at, jika a=0 maka...', options: ['vₜ = v₀ (GLB)', 'vₜ = 0', 'vₜ = at', 'vₜ = 2v₀'], correct: 0 },
+      { question: 'Satuan percepatan adalah...', options: ['m/s', 'm/s²', 'km/jam', 'Newton'], correct: 1 },
+      { question: 'Jika v₀=0 dan a=5 m/s², kecepatan setelah 3 s?', options: ['5 m/s', '10 m/s', '15 m/s', '20 m/s'], correct: 2 },
+      { question: 'Gerak parabola merupakan gabungan dari...', options: ['GLB + GLBB', 'Jatuh bebas + GLB', 'GLBB + GLBB', 'GLB + GLB'], correct: 0 },
+    ],
+  },
+  7: { // Ikatan Kimia
+    wordCatch: {
+      instruction: 'Tangkap nama JENIS IKATAN KIMIA yang benar!',
+      correctWords: ['Ion', 'Kovalen', 'Logam', 'Polar', 'Hidrogen', 'Van der Waals'],
+      incorrectWords: ['Fotosintesis', 'Osmosis', 'Kinematika', 'Parabola', 'Integral', 'Algoritma'],
+    },
+    memoryMatch: {
+      pairs: [
+        { front: 'NaCl', back: 'Ikatan Ion' },
+        { front: 'H₂O', back: 'Ikatan Kovalen Polar' },
+        { front: 'H₂', back: 'Ikatan Kovalen Non-polar' },
+        { front: 'Fe (Besi)', back: 'Ikatan Logam' },
+        { front: 'Transfer elektron', back: 'Ciri Ikatan Ion' },
+        { front: 'Lautan elektron', back: 'Ciri Ikatan Logam' },
+      ],
+    },
+    trivia: [
+      { question: 'NaCl adalah contoh ikatan...', options: ['Kovalen', 'Ion', 'Logam', 'Hidrogen'], correct: 1 },
+      { question: 'Ikatan yang terjadi antara dua non-logam adalah...', options: ['Ikatan Ion', 'Ikatan Logam', 'Ikatan Kovalen', 'Ikatan Hidrogen'], correct: 2 },
+      { question: 'Jumlah elektron di kulit terluar yang diinginkan (Aturan Oktet) adalah...', options: ['4', '6', '8', '10'], correct: 2 },
+      { question: 'Ikatan logam ditandai dengan...', options: ['Transfer elektron', 'Berbagi elektron', 'Lautan elektron', 'Ion positif-negatif'], correct: 2 },
+      { question: 'H₂O bersifat polar karena...', options: ['Merupakan cairan', 'Pemakaian elektron tidak merata', 'Memiliki 2 atom H', 'Merupakan ikatan ion'], correct: 1 },
+    ],
+  },
+  11: { // SPLDV
+    wordCatch: {
+      correctWords: ['Substitusi', 'Eliminasi', 'Variabel', 'Grafik', 'Persamaan', 'Solusi'],
+      incorrectWords: ['Fotosintesis', 'Mitokondria', 'Proklamasi', 'Kovalen', 'Gravitasi'],
+    },
+  },
+  12: { // Fungsi & Relasi
+    wordCatch: {
+      correctWords: ['Domain', 'Kodomain', 'Range', 'Pemetaan', 'Relasi', 'Fungsi'],
+      incorrectWords: ['Osmosis', 'Kalor', 'Elektron', 'Sejarah', 'Sinus'],
+    },
+  },
+  13: { // Trigonometri Dasar
+    wordCatch: {
+      correctWords: ['Sinus', 'Cosinus', 'Tangen', 'Siku-siku', 'Hipotenusa', 'Sudut'],
+      incorrectWords: ['Aljabar', 'Variabel', 'Kovalen', 'Sel', 'Teks'],
+    },
+  },
 }
 
 // Helper to get subjects for a grade
 export const getSubjectsByGrade = (gradeId) => subjects.filter(s => s.grade_id === gradeId)
 
 // Helper to get topics for a subject
-export const getTopicsBySubject = (subjectId) => topics.filter(t => t.subject_id === subjectId)
+export const getTopicsBySubject = (subjectId) =>
+  topics.filter(t => t.subject_id === subjectId).sort((a, b) => (a.order || 0) - (b.order || 0))
+
+// Get published topics for a subject (for level map)
+export const getPublishedTopics = (subjectId) => {
+  return (topics.filter(t => t.subject_id === subjectId && t.published !== false))
+    .sort((a, b) => (a.order || 0) - (b.order || 0))
+}
 
 // Helper to get materials for a topic
 export const getMaterialsByTopic = (topicId) => materials[topicId] || []

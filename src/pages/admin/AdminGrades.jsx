@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import AdminCRUD from './AdminCRUD'
-import { grades as seedGrades } from '../../lib/seedData'
+import { getGrades, saveGrades } from '../../lib/dataStore'
 
 export default function AdminGrades() {
-  const [items, setItems] = useState(seedGrades)
+  const [items, setItems] = useState(() => getGrades())
 
   const columns = [
     { key: 'emoji', label: '' },
@@ -20,9 +20,18 @@ export default function AdminGrades() {
     { key: 'color', label: 'Warna', type: 'text', placeholder: '#4CAF50' },
   ]
 
-  const handleAdd = async (form) => setItems(prev => [...prev, { ...form, id: Date.now(), level: Number(form.level) }])
-  const handleEdit = async (form) => setItems(prev => prev.map(i => i.id === form.id ? { ...form, level: Number(form.level) } : i))
-  const handleDelete = async (item) => setItems(prev => prev.filter(i => i.id !== item.id))
+  const handleAdd = async (form) => {
+    const next = [...items, { ...form, id: Date.now(), level: Number(form.level) }]
+    setItems(saveGrades(next))
+  }
+  const handleEdit = async (form) => {
+    const next = items.map(i => i.id === form.id ? { ...form, level: Number(form.level) } : i)
+    setItems(saveGrades(next))
+  }
+  const handleDelete = async (item) => {
+    const next = items.filter(i => i.id !== item.id)
+    setItems(saveGrades(next))
+  }
 
   return (
     <AdminCRUD

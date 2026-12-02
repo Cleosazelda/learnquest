@@ -1,28 +1,37 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Trash2, RefreshCw, Search, X } from 'lucide-react'
 import Button from '../../components/ui/Button'
-import { leaderboardSample, subjects, grades, topics } from '../../lib/seedData'
+import { getLeaderboard, saveLeaderboard, getSubjects, getGrades, getTopics } from '../../lib/dataStore'
+import { leaderboardSample } from '../../lib/seedData'
 
 export default function AdminLeaderboard() {
-  const [entries, setEntries] = useState(leaderboardSample)
+  const [entries, setEntries] = useState(() => getLeaderboard())
   const [search, setSearch] = useState('')
   const [filterGrade, setFilterGrade] = useState('all')
 
+  const grades = getGrades()
+  const subjects = getSubjects()
+  const topics = getTopics()
+
   const filtered = entries
-    .filter(e => filterGrade === 'all' || e.grade_id === Number(filterGrade))
+    .filter(e => filterGrade === 'all' || Number(e.grade_id) === Number(filterGrade))
     .filter(e => !search || e.nickname?.toLowerCase().includes(search.toLowerCase()))
     .sort((a, b) => b.total_score - a.total_score)
 
   const handleDelete = (id) => {
     if (confirm('Hapus entry ini?')) {
-      setEntries(prev => prev.filter(e => e.id !== id))
+      setEntries(saveLeaderboard(entries.filter(e => e.id !== id)))
     }
   }
 
-  const getSubjectName = (id) => subjects.find(s => s.id === id)?.name || '-'
-  const getGradeName = (id) => grades.find(g => g.id === id)?.name || '-'
-  const getTopicName = (id) => topics.find(t => t.id === id)?.title || '-'
+  const handleReset = () => {
+    setEntries(saveLeaderboard(leaderboardSample))
+  }
+
+  const getSubjectName = (id) => subjects.find(s => Number(s.id) === Number(id))?.name || '-'
+  const getGradeName = (id) => grades.find(g => Number(g.id) === Number(id))?.name || '-'
+  const getTopicName = (id) => topics.find(t => Number(t.id) === Number(id))?.title || '-'
 
   return (
     <div>
@@ -31,7 +40,7 @@ export default function AdminLeaderboard() {
           <h1 className="font-pixel text-quest-gold text-base">🏆 Leaderboard</h1>
           <p className="font-body text-white/40 text-xs mt-1">{filtered.length} entry</p>
         </div>
-        <Button variant="ghost" onClick={() => setEntries(leaderboardSample)} icon={<RefreshCw size={14} />} size="sm">
+        <Button variant="ghost" onClick={handleReset} icon={<RefreshCw size={14} />} size="sm">
           Reset Demo
         </Button>
       </div>

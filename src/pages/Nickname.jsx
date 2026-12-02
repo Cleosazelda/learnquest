@@ -6,7 +6,7 @@ import GameLayout from '../components/layout/GameLayout'
 import Button from '../components/ui/Button'
 import { useGame } from '../store/GameContext'
 import { submitScore } from '../lib/supabase'
-import { leaderboardSample } from '../lib/seedData'
+import { addLeaderboardEntry } from '../lib/dataStore'
 
 export default function Nickname() {
   const navigate = useNavigate()
@@ -53,10 +53,11 @@ export default function Nickname() {
       console.warn('Submit error (using local):', submitErr)
     }
 
-    // Store in local leaderboard for display
+    // Store in persistent local leaderboard for display
+    const savedEntry = addLeaderboardEntry({ ...payload, total_score: total, id: data?.id || Date.now() })
     dispatch({
       type: 'SET_LEADERBOARD_ENTRY',
-      payload: { ...payload, total_score: total, id: data?.id || Date.now() },
+      payload: savedEntry,
     })
 
     setLoading(false)

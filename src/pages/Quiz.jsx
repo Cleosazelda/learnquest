@@ -1,14 +1,22 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { CheckCircle, XCircle, Volume2 } from 'lucide-react'
+import { CheckCircle2, XCircle, Volume2, ChevronLeft, Flame, ArrowRight } from 'lucide-react'
 import GameLayout from '../components/layout/GameLayout'
-import ProgressBar from '../components/ui/ProgressBar'
 import Button from '../components/ui/Button'
 import { useGame } from '../store/GameContext'
-import { getQuestionsByTopic, validateAnswers } from '../lib/seedData'
+import { getQuestionsByTopic, validateAnswers, hasGamesForTopic } from '../lib/dataStore'
+import { setLevelProgress, getLevelStars } from '../lib/progressStore'
 
-// ---- Multiple Choice ----
+// Quizizz-inspired tactile color tiles
+const TILE_COLORS = [
+  { bg: 'bg-[#2D70AE]', border: 'border-[#1E4F7D]', hover: 'hover:bg-[#347EC2]' },
+  { bg: 'bg-[#2D9DA6]', border: 'border-[#1E6E75]', hover: 'hover:bg-[#33B0BA]' },
+  { bg: 'bg-[#EFA929]', border: 'border-[#B87D14]', hover: 'hover:bg-[#F5B53D]' },
+  { bg: 'bg-[#D5546D]', border: 'border-[#9B3348]', hover: 'hover:bg-[#E0627B]' },
+]
+
+// ---- Multiple Choice (Quizizz-style 2x2 tiles) ----
 function MultipleChoice({ question, onAnswer, answered }) {
   const [selected, setSelected] = useState(null)
 
@@ -19,53 +27,67 @@ function MultipleChoice({ question, onAnswer, answered }) {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
       {question.options.map((opt, idx) => {
-        let cls = 'quiz-option'
-        if (answered && selected === idx) cls += answered.isCorrect ? ' correct' : ' incorrect'
-        else if (answered && idx === answered.correctAnswer) cls += ' correct'
-        else if (selected === idx && !answered) cls += ' selected'
+        const tile = TILE_COLORS[idx % TILE_COLORS.length]
+        const isCorrectOpt = answered && idx === answered.correctAnswer
+        const isWrongSelected = answered && selected === idx && !answered.isCorrect
+
+        let stateClasses = `${tile.bg} ${tile.border} ${tile.hover} text-white`
+        if (answered) {
+          if (isCorrectOpt) {
+            stateClasses = 'bg-[#22C55E] border-[#15803D] text-white ring-2 ring-green-300'
+          } else if (isWrongSelected) {
+            stateClasses = 'bg-[#EF4444] border-[#B91C1C] text-white ring-2 ring-red-300'
+          } else {
+            stateClasses = 'bg-[#261D45] border-[#1A1332] text-white/35 opacity-60'
+          }
+        }
+
         return (
-          <motion.button
+          <button
             key={idx}
             id={`option-${idx}`}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: idx * 0.08 }}
             onClick={() => handleSelect(idx)}
-            className={cls}
             disabled={!!answered}
+            className={`w-full min-h-[76px] p-4 rounded-2xl border-b-4 text-left font-body font-bold text-base
+              flex items-center gap-3 transition-all duration-150 select-none
+              ${!answered ? 'active:translate-y-1 active:border-b-0 cursor-pointer' : 'cursor-default'}
+              ${stateClasses}`}
           >
-            <span className="font-pixel text-xs mr-3 opacity-60">
-              {String.fromCharCode(65 + idx)}.
+            <span className="w-8 h-8 rounded-lg bg-black/25 flex items-center justify-center text-sm font-extrabold flex-shrink-0">
+              {String.fromCharCode(65 + idx)}
             </span>
-            <span className="font-body">{opt}</span>
-            {answered && selected === idx && (
-              answered.isCorrect
-                ? <CheckCircle size={16} className="ml-auto text-green-400 flex-shrink-0" />
-                : <XCircle size={16} className="ml-auto text-red-400 flex-shrink-0" />
-            )}
-            {answered && idx === answered.correctAnswer && selected !== idx && (
-              <CheckCircle size={16} className="ml-auto text-green-400 flex-shrink-0" />
-            )}
-          </motion.button>
+            <span className="flex-1 leading-snug">{opt}</span>
+            {isCorrectOpt && <CheckCircle2 size={22} className="flex-shrink-0 text-white" />}
+            {isWrongSelected && <XCircle size={22} className="flex-shrink-0 text-white" />}
+          </button>
         )
       })}
     </div>
   )
 }
 
-// ---- Drag & Drop ----
+// ---- Drag & Drop (Touch-friendly tap or drag) ----
 function DragDrop({ question, onAnswer, answered }) {
-  const [pairs, setPairs] = useState({}) // { item_index: target_index }
+  const [pairs, setPairs] = useState({})
   const [dragging, setDragging] = useState(null)
   const [submitted, setSubmitted] = useState(false)
 
   const handleDrop = (targetIdx) => {
     if (dragging === null || submitted) return
-    const newPairs = { ...pairs, [dragging]: targetIdx }
-    setPairs(newPairs)
+    setPairs(prev => ({ ...prev, [dragging]: targetIdx }))
     setDragging(null)
+  }
+
+  const handleTapItem = (idx) => {
+    if (submitted) return
+    setDragging(prev => (prev === idx ? null : idx))
+  }
+
+  const handleTapTarget = (targetIdx) => {
+    if (submitted || dragging === null) return
+    handleDrop(targetIdx)
   }
 
   const handleSubmit = () => {
@@ -76,37 +98,41 @@ function DragDrop({ question, onAnswer, answered }) {
 
   return (
     <div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
-        {/* Items to drag */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-4">
         <div>
-          <div className="text-xs font-pixel text-white/50 mb-3">DRAG ITEMS:</div>
-          <div className="space-y-2">
+          <div className="text-xs font-body font-bold uppercase tracking-wider text-white/60 mb-2.5">
+            1. Pilih / Geser Item
+          </div>
+          <div className="space-y-2.5">
             {question.items.map((item, idx) => {
               const isPlaced = idx in pairs
               return (
-                <motion.div
+                <div
                   key={idx}
                   id={`drag-item-${idx}`}
                   draggable={!submitted}
                   onDragStart={() => setDragging(idx)}
                   onDragEnd={() => setDragging(null)}
-                  whileHover={!submitted && !isPlaced ? { scale: 1.03 } : {}}
-                  className={`drag-item p-3 rounded-xl border-2 font-body text-sm transition-all duration-200
-                    ${isPlaced ? 'opacity-40 border-white/10 bg-white/5' :
-                      dragging === idx ? 'border-quest-cyan bg-quest-cyan/20 scale-105' :
-                      'border-quest-purple/40 bg-quest-purple/10 hover:border-quest-purple cursor-grab'}`}
+                  onClick={() => handleTapItem(idx)}
+                  className={`p-3.5 rounded-xl border-2 font-body font-semibold text-sm transition-all cursor-pointer select-none
+                    ${dragging === idx
+                      ? 'border-[#00E5FF] bg-[#00E5FF]/20 text-white'
+                      : isPlaced
+                      ? 'opacity-50 border-white/10 bg-[#1B1435] text-white/60'
+                      : 'border-white/20 bg-[#2A204E] text-white hover:border-[#9B72FF]'}`}
                 >
                   {item}
-                </motion.div>
+                </div>
               )
             })}
           </div>
         </div>
 
-        {/* Drop targets */}
         <div>
-          <div className="text-xs font-pixel text-white/50 mb-3">DROP TARGETS:</div>
-          <div className="space-y-2">
+          <div className="text-xs font-body font-bold uppercase tracking-wider text-white/60 mb-2.5">
+            2. Pasangkan ke Target
+          </div>
+          <div className="space-y-2.5">
             {question.targets.map((target, targetIdx) => {
               const placedItemIdx = Object.entries(pairs).find(([, v]) => v === targetIdx)?.[0]
               const isCorrectTarget = answered && placedItemIdx !== undefined &&
@@ -117,19 +143,20 @@ function DragDrop({ question, onAnswer, answered }) {
                   id={`drop-target-${targetIdx}`}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={() => handleDrop(targetIdx)}
-                  className={`drop-zone min-h-14 transition-all duration-200
+                  onClick={() => handleTapTarget(targetIdx)}
+                  className={`p-3.5 rounded-xl border-2 min-h-[60px] transition-all ${dragging !== null ? 'cursor-pointer hover:border-[#00E5FF]' : ''}
                     ${placedItemIdx !== undefined ? (
                       answered
-                        ? isCorrectTarget ? 'border-green-500 bg-green-500/10' : 'border-red-500 bg-red-500/10'
-                        : 'border-quest-gold/60 bg-quest-gold/10'
-                    ) : ''}`}
+                        ? isCorrectTarget ? 'border-green-500 bg-green-500/15' : 'border-red-500 bg-red-500/15'
+                        : 'border-amber-400 bg-amber-400/15'
+                    ) : 'border-dashed border-white/20 bg-[#1B1435]'}`}
                 >
                   {placedItemIdx !== undefined && (
-                    <div className="text-sm font-body text-white/90 font-semibold">
+                    <div className="text-sm font-body text-white font-bold">
                       {question.items[Number(placedItemIdx)]}
                     </div>
                   )}
-                  <div className="text-xs font-body text-white/40 mt-1">{target}</div>
+                  <div className="text-xs font-body text-white/60 mt-0.5">{target}</div>
                 </div>
               )
             })}
@@ -139,10 +166,11 @@ function DragDrop({ question, onAnswer, answered }) {
 
       {!submitted && !answered && (
         <Button
-          variant="secondary"
+          variant="primary"
           onClick={handleSubmit}
           disabled={Object.keys(pairs).length < question.items.length}
           className="w-full mt-2"
+          size="lg"
         >
           Konfirmasi Jawaban ✓
         </Button>
@@ -167,13 +195,12 @@ function ListenAndChoose({ question, onAnswer, answered }) {
 
   return (
     <div>
-      <div className="glass-card p-6 text-center mb-6 border border-quest-cyan/30">
-        <div className="text-4xl mb-4">🎧</div>
-        <p className="font-body text-white/60 text-sm mb-4">Tekan tombol untuk mendengarkan pertanyaan</p>
+      <div className="rounded-2xl bg-[#261D45] p-5 text-center mb-5 border border-white/10">
+        <p className="font-body text-white/70 text-sm mb-3">Tekan tombol untuk mendengarkan pertanyaan</p>
         <button
           onClick={speak}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-quest-cyan/20 border border-quest-cyan/40
-                     text-quest-cyan font-body font-bold hover:bg-quest-cyan/30 transition-colors"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#00E5FF]/20 border border-[#00E5FF]/40
+                     text-[#00E5FF] font-body font-bold hover:bg-[#00E5FF]/30 transition-colors"
         >
           <Volume2 size={18} />
           {spoken ? 'Putar Ulang' : '▶ Dengarkan'}
@@ -192,12 +219,15 @@ export default function Quiz() {
   const [userAnswers, setUserAnswers] = useState({})
   const [currentResult, setCurrentResult] = useState(null)
   const [finalResult, setFinalResult] = useState(null)
-  const [showExplanation, setShowExplanation] = useState(false)
+  const [streak, setStreak] = useState(0)
 
-  if (!state.selectedTopic) {
-    navigate('/topic')
-    return null
-  }
+  useEffect(() => {
+    if (!state.selectedTopic) {
+      navigate('/levelmap')
+    }
+  }, [state.selectedTopic, navigate])
+
+  if (!state.selectedTopic) return null
 
   const questions = getQuestionsByTopic(state.selectedTopic.id)
   const currentQ = questions[currentIdx]
@@ -205,60 +235,148 @@ export default function Quiz() {
   const answered = currentResult
 
   const handleAnswer = useCallback((userAnswer) => {
-    // Validate via local simulation (in prod: call API)
     const allAnswers = { ...userAnswers, [currentIdx]: userAnswer }
     setUserAnswers(allAnswers)
 
-    // Validate just this question
     const result = validateAnswers(state.selectedTopic.id, allAnswers)
     const qResult = result.results[currentIdx]
-    setCurrentResult({ ...qResult, correctAnswer: qResult.correctAnswer })
-    setShowExplanation(true)
+    setCurrentResult(qResult)
+    setStreak(prev => (qResult.isCorrect ? prev + 1 : 0))
   }, [currentIdx, userAnswers, state.selectedTopic.id])
 
   const goNext = () => {
     if (isLast) {
-      // Calculate final score
       const result = validateAnswers(state.selectedTopic.id, userAnswers)
       setFinalResult(result)
       dispatch({ type: 'SET_QUIZ_RESULT', payload: { score: result.score, results: result.results } })
+
+      if (state.gameMode === 'adventure' && state.selectedTopic) {
+        const stars = getLevelStars(result.score)
+        setLevelProgress(state.selectedSubject?.id, state.selectedTopic.id, {
+          quizScore: result.score,
+          completed: true,
+          stars,
+          completedAt: new Date().toISOString(),
+        })
+      }
     } else {
       setCurrentIdx(prev => prev + 1)
       setCurrentResult(null)
-      setShowExplanation(false)
     }
   }
 
+  // ---- Quizizz-style Post-Quiz Summary & Question Review ----
   if (finalResult) {
+    const topicHasGame = hasGamesForTopic(state.selectedTopic?.id)
+    const goGame = state.gameMode !== 'arcade' && topicHasGame
+    const wrongCount = finalResult.total - finalResult.correct
+
     return (
       <GameLayout>
-        <div className="min-h-screen flex items-center justify-center px-4 py-8">
-          <div className="max-w-lg w-full text-center">
-            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring' }}>
-              <div className="text-6xl mb-4">🎯</div>
-              <h2 className="font-pixel text-quest-gold text-lg mb-2">Quiz Selesai!</h2>
-              <div className="glass-card p-6 my-6">
-                <div className="font-pixel text-5xl text-quest-gold mb-2">{finalResult.score}</div>
-                <div className="font-body text-white/50 text-sm">/ 100 poin</div>
-                <div className="mt-4 text-sm font-body text-white/70">
-                  {finalResult.correct} dari {finalResult.total} jawaban benar
+        <div className="min-h-screen px-4 py-6">
+          <div className="max-w-2xl mx-auto">
+            <button
+              onClick={() => navigate('/levelmap')}
+              className="inline-flex items-center gap-2 text-white/60 hover:text-white font-body text-sm mb-4 transition-colors"
+            >
+              <ChevronLeft size={16} /> Kembali ke Peta Level
+            </button>
+
+            {/* Score Summary Card */}
+            <div className="rounded-2xl bg-[#1F173D] border border-white/10 p-6 mb-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+                <div>
+                  <div className="font-body text-xs uppercase tracking-wider text-white/50 mb-1">
+                    Ringkasan Kuis · {state.selectedTopic.title}
+                  </div>
+                  <h2 className="font-body font-extrabold text-2xl text-white">
+                    Skor Akhir: <span className="text-[#FFD700]">{finalResult.score}</span> <span className="text-base text-white/50 font-normal">/ 100</span>
+                  </h2>
+                </div>
+                <div className="flex gap-3">
+                  <div className="px-4 py-2 rounded-xl bg-green-500/15 border border-green-500/30 text-center">
+                    <div className="font-body font-extrabold text-lg text-green-400">{finalResult.correct}</div>
+                    <div className="font-body text-xs text-green-300/80">Benar</div>
+                  </div>
+                  <div className="px-4 py-2 rounded-xl bg-red-500/15 border border-red-500/30 text-center">
+                    <div className="font-body font-extrabold text-lg text-red-400">{wrongCount}</div>
+                    <div className="font-body text-xs text-red-300/80">Salah</div>
+                  </div>
                 </div>
               </div>
-              <div className="space-y-3 text-left mb-6">
-                {finalResult.results.map((r, i) => (
-                  <div key={i} className={`flex items-center gap-3 p-3 rounded-xl ${r.isCorrect ? 'bg-green-500/10 border border-green-500/20' : 'bg-red-500/10 border border-red-500/20'}`}>
-                    {r.isCorrect ? <CheckCircle size={18} className="text-green-400 flex-shrink-0" /> : <XCircle size={18} className="text-red-400 flex-shrink-0" />}
-                    <div className="text-xs font-body text-white/70">
-                      <span className="font-semibold">Soal {i + 1}</span>
-                      {!r.isCorrect && <span className="text-red-300/70 ml-2">— {r.explanation?.slice(0, 60)}...</span>}
-                    </div>
-                  </div>
-                ))}
+
+              <div className="mt-5 flex flex-col sm:flex-row gap-3">
+                <Button
+                  variant="primary"
+                  onClick={() => navigate(goGame ? '/minigame' : '/results')}
+                  size="lg"
+                  className="flex-1"
+                >
+                  {goGame ? '🎮 Lanjut ke Ice Breaking' : '🏆 Lihat Hasil Akhir'}
+                </Button>
+                <Button
+                  variant="secondary"
+                  onClick={() => navigate('/levelmap')}
+                  size="lg"
+                >
+                  Kembali ke Peta Level
+                </Button>
               </div>
-              <Button variant="primary" onClick={() => navigate('/minigame')} size="lg" className="w-full">
-                🎮 Lanjut ke Mini Game!
-              </Button>
-            </motion.div>
+            </div>
+
+            {/* Question Review List (Quizizz style) */}
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="font-body font-bold text-white text-base">
+                Preview & Pembahasan Soal ({finalResult.total})
+              </h3>
+            </div>
+
+            <div className="space-y-3">
+              {finalResult.results.map((r, i) => (
+                <div
+                  key={i}
+                  className={`rounded-2xl bg-[#1F173D] border-l-4 p-4 sm:p-5 border border-white/10 ${
+                    r.isCorrect ? 'border-l-green-500' : 'border-l-red-500'
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3 mb-2">
+                    <span className="font-body text-xs font-bold text-white/50">Soal {i + 1}</span>
+                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-body font-bold ${
+                      r.isCorrect ? 'bg-green-500/20 text-green-400' : 'bg-red-500/20 text-red-400'
+                    }`}>
+                      {r.isCorrect ? <><CheckCircle2 size={13} /> Benar</> : <><XCircle size={13} /> Salah</>}
+                    </span>
+                  </div>
+
+                  <p className="font-body font-bold text-white text-sm sm:text-base mb-3">
+                    {r.questionText}
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-body mb-2">
+                    <div className={`p-2.5 rounded-xl border ${
+                      r.isCorrect
+                        ? 'bg-green-500/10 border-green-500/30 text-green-300'
+                        : 'bg-red-500/10 border-red-500/30 text-red-300'
+                    }`}>
+                      <span className="text-white/50 block mb-0.5">Jawaban Kamu:</span>
+                      <span className="font-bold">{r.userAnswerText}</span>
+                    </div>
+                    {!r.isCorrect && (
+                      <div className="p-2.5 rounded-xl bg-green-500/10 border border-green-500/30 text-green-300">
+                        <span className="text-white/50 block mb-0.5">Jawaban Benar:</span>
+                        <span className="font-bold">{r.correctAnswerText}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {r.explanation && (
+                    <div className="mt-2 pt-2 border-t border-white/10 font-body text-xs text-white/70">
+                      <span className="font-bold text-white/90">Pembahasan:</span> {r.explanation}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </GameLayout>
@@ -267,86 +385,99 @@ export default function Quiz() {
 
   if (!currentQ) return null
 
-  const qType = currentQ.type === 'listen_choose' ? 'listen' : currentQ.type
+  const progressPct = Math.round(((currentIdx + 1) / questions.length) * 100)
 
   return (
     <GameLayout>
-      <div className="min-h-screen px-4 py-6">
-        <div className="max-w-3xl mx-auto">
-          {/* Header */}
-          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-            <div className="glass-card p-4">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-pixel text-xs text-quest-gold">Quiz · {state.selectedTopic.title}</span>
-                <span className="font-pixel text-xs text-white/50">{currentIdx + 1}/{questions.length}</span>
-              </div>
-              <ProgressBar value={currentIdx + 1} max={questions.length} />
-              <div className="flex gap-2 mt-3">
-                {questions.map((_, i) => (
-                  <div key={i} className={`flex-1 h-1.5 rounded-full transition-all duration-300
-                    ${i < currentIdx ? 'bg-green-500' : i === currentIdx ? 'bg-quest-gold' : 'bg-white/10'}`} />
-                ))}
-              </div>
-            </div>
-          </motion.div>
+      <div className="min-h-screen px-4 py-5 flex flex-col">
+        <div className="max-w-3xl w-full mx-auto flex-1 flex flex-col">
+          {/* Top Quizizz-style bar */}
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <button
+              onClick={() => navigate('/levelmap')}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#261D45] hover:bg-[#322659] border border-white/10 text-white/80 font-body text-xs font-semibold transition-colors"
+            >
+              <ChevronLeft size={16} /> Kembali
+            </button>
 
-          {/* Question */}
+            <div className="flex items-center gap-2">
+              {streak >= 2 && (
+                <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 font-body font-bold text-xs">
+                  <Flame size={14} /> {streak} Streak
+                </span>
+              )}
+              <span className="px-3.5 py-1.5 rounded-xl bg-[#261D45] border border-white/10 font-body font-bold text-white text-xs">
+                {currentIdx + 1} / {questions.length}
+              </span>
+            </div>
+          </div>
+
+          {/* Clean progress bar */}
+          <div className="w-full h-2.5 bg-[#1B1435] rounded-full overflow-hidden mb-5 border border-white/5">
+            <div
+              className="h-full bg-[#FFD700] rounded-full transition-all duration-300"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+
+          {/* Question Card */}
           <AnimatePresence mode="wait">
             <motion.div
               key={currentIdx}
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -40 }}
-              transition={{ duration: 0.3 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.2 }}
+              className="flex-1 flex flex-col"
             >
-              <div className="glass-card p-6 mb-4">
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="px-2 py-1 rounded-lg bg-quest-purple/30 font-pixel text-xs text-quest-purple-light">
-                    {currentQ.type === 'drag_drop' ? '🔗 Drag & Drop' : currentQ.type === 'listen_choose' ? '🎧 Listen' : '📝 Pilihan Ganda'}
-                  </span>
+              <div className="rounded-2xl bg-[#1F173D] border-2 border-white/10 p-6 sm:p-8 mb-5 text-center shadow-lg">
+                <div className="text-xs font-body font-bold uppercase tracking-wider text-white/40 mb-2">
+                  {state.selectedTopic.title}
                 </div>
-                <h2 className="font-body font-bold text-white text-base sm:text-lg mb-6 leading-relaxed">
+                <h2 className="font-body font-extrabold text-white text-lg sm:text-2xl leading-relaxed">
                   {currentQ.question}
                 </h2>
-
-                {currentQ.type === 'drag_drop' ? (
-                  <DragDrop question={currentQ} onAnswer={handleAnswer} answered={answered} />
-                ) : currentQ.type === 'listen_choose' ? (
-                  <ListenAndChoose question={currentQ} onAnswer={handleAnswer} answered={answered} />
-                ) : (
-                  <MultipleChoice question={currentQ} onAnswer={handleAnswer} answered={answered} />
-                )}
               </div>
 
-              {/* Explanation */}
-              <AnimatePresence>
-                {showExplanation && answered && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className={`glass-card p-4 mb-4 border ${answered.isCorrect ? 'border-green-500/40 bg-green-500/10' : 'border-red-500/40 bg-red-500/10'}`}
-                  >
-                    <div className="flex items-start gap-3">
-                      <span className="text-xl">{answered.isCorrect ? '✅' : '❌'}</span>
-                      <div>
-                        <p className="font-body font-bold text-sm text-white mb-1">
-                          {answered.isCorrect ? 'Jawaban Benar!' : 'Jawaban Salah'}
-                        </p>
-                        <p className="font-body text-sm text-white/70 leading-relaxed">
-                          💡 {answered.explanation}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Answer Options */}
+              {currentQ.type === 'drag_drop' ? (
+                <DragDrop question={currentQ} onAnswer={handleAnswer} answered={answered} />
+              ) : currentQ.type === 'listen_choose' ? (
+                <ListenAndChoose question={currentQ} onAnswer={handleAnswer} answered={answered} />
+              ) : (
+                <MultipleChoice question={currentQ} onAnswer={handleAnswer} answered={answered} />
+              )}
 
-              {/* Next button */}
+              {/* Immediate Feedback Banner */}
               {answered && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                  <Button variant="primary" onClick={goNext} className="w-full" size="lg">
-                    {isLast ? '🏁 Lihat Hasil Quiz' : 'Lanjut →'}
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className={`mt-5 rounded-2xl p-4 border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                    answered.isCorrect
+                      ? 'bg-green-500/15 border-green-500/50'
+                      : 'bg-red-500/15 border-red-500/50'
+                  }`}
+                >
+                  <div className="flex items-start gap-3">
+                    {answered.isCorrect
+                      ? <CheckCircle2 size={24} className="text-green-400 flex-shrink-0 mt-0.5" />
+                      : <XCircle size={24} className="text-red-400 flex-shrink-0 mt-0.5" />}
+                    <div>
+                      <div className={`font-body font-extrabold text-sm ${answered.isCorrect ? 'text-green-300' : 'text-red-300'}`}>
+                        {answered.isCorrect ? 'Jawaban Benar!' : 'Kurang Tepat'}
+                      </div>
+                      {answered.explanation && (
+                        <p className="font-body text-xs sm:text-sm text-white/80 mt-0.5">
+                          {answered.explanation}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <Button variant="primary" onClick={goNext} size="lg" className="sm:w-auto w-full flex-shrink-0">
+                    <span className="inline-flex items-center gap-2">
+                      {isLast ? 'Lihat Hasil' : 'Soal Berikutnya'} <ArrowRight size={16} />
+                    </span>
                   </Button>
                 </motion.div>
               )}
